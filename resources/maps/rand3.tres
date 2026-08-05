@@ -1,0 +1,56 @@
+[gd_resource type="Resource" script_class="base_map" format=3 uid="uid://d4fbv783k2bjb"]
+
+[ext_resource type="Script" uid="uid://cyqasve1mcbxe" path="res://resources/maps/base_map.gd" id="1_pbnun"]
+
+[resource]
+script = ExtResource("1_pbnun")
+map_silhouette = {
+Vector3i(-15, 0, -6): {
+"id": 7,
+"orientation": 22
+},
+Vector3i(-15, 0, -5): {
+"id": 7,
+"orientation": 0
+},
+Vector3i(-14, 0, -6): {
+"id": 7,
+"orientation": 10
+},
+Vector3i(-14, 0, -5): {
+"id": 7,
+"orientation": 16
+},
+Vector3i(-9, 0, -8): {
+"id": 7,
+"orientation": 0
+},
+Vector3i(-7, 0, -5): {
+"id": 7,
+"orientation": 0
+},
+Vector3i(-6, 0, -2): {
+"id": 7,
+"orientation": 16
+},
+Vector3i(-4, 0, -7): {
+"id": 7,
+"orientation": 22
+},
+Vector3i(-2, 0, -9): {
+"id": 7,
+"orientation": 22
+},
+Vector3i(-2, 0, -3): {
+"id": 7,
+"orientation": 16
+},
+Vector3i(1, 0, -7): {
+"id": 7,
+"orientation": 10
+},
+Vector3i(1, 0, -5): {
+"id": 7,
+"orientation": 10
+}
+}

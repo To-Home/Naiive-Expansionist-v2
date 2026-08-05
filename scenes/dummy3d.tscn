@@ -1,0 +1,149 @@
+[gd_scene format=3 uid="uid://cw8o3kov2odxm"]
+
+[ext_resource type="MeshLibrary" uid="uid://bfiq7c2nkm1ta" path="res://assets_3d/gridmap/meshlib_base.tres" id="1_aqo8b"]
+[ext_resource type="Script" uid="uid://cdjsta670kxr5" path="res://scenes/gridsetter.gd" id="1_ip5ig"]
+[ext_resource type="Resource" uid="uid://bj1pvu3jfsm2o" path="res://resources/maps/dummy1.tres" id="2_3x8p7"]
+[ext_resource type="Shader" uid="uid://4rmr4acm2lip" path="res://shader/grain_shader.gdshader" id="3_u7dua"]
+[ext_resource type="Script" uid="uid://c3j50uri22tk" path="res://scenes/astar_path_maker.gd" id="5_3x8p7"]
+
+[sub_resource type="Gradient" id="Gradient_u7dua"]
+colors = PackedColorArray(0.020389808, 0.024525756, 0.056945093, 1, 0.8392157, 1, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_u7dua"]
+gradient = SubResource("Gradient_u7dua")
+fill_from = Vector2(0.044303797, 0.006329114)
+fill_to = Vector2(0.78797466, 0)
+
+[sub_resource type="Environment" id="Environment_u0ero"]
+background_mode = 1
+background_color = Color(0.10635542, 0.13548714, 0.17626998, 1)
+ssao_intensity = 4.17
+glow_enabled = true
+fog_light_color = Color(0.425, 0.45374998, 0.5, 1)
+fog_light_energy = 0.56
+volumetric_fog_enabled = true
+volumetric_fog_density = 0.01
+volumetric_fog_albedo = Color(0.7750634, 0.7750634, 0.7750633, 1)
+adjustment_enabled = true
+adjustment_brightness = 1.3
+adjustment_contrast = 1.055
+adjustment_saturation = 1.2
+adjustment_color_correction = SubResource("GradientTexture2D_u7dua")
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_i2kt5"]
+size = Vector2(100, 100)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_b7v4n"]
+noise_type = 2
+seed = 2
+frequency = 0.0134
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_u7dua"]
+width = 2000
+height = 2000
+noise = SubResource("FastNoiseLite_b7v4n")
+seamless = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4lstu"]
+albedo_color = Color(0.0204, 0.15005335, 0.17, 1)
+detail_enabled = true
+detail_blend_mode = 3
+detail_albedo = SubResource("NoiseTexture2D_u7dua")
+uv1_scale = Vector3(100, 100, 100)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_i2kt5"]
+shader = ExtResource("3_u7dua")
+shader_parameter/grain_amount = 0.050000002375
+shader_parameter/grain_size = 1.0
+
+[node name="Node3D" type="Node3D" unique_id=507723182 node_paths=PackedStringArray("target_gridmap")]
+script = ExtResource("1_ip5ig")
+target_gridmap = NodePath("GridMap")
+map_name = "dummy2"
+target_map = ExtResource("2_3x8p7")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1377472777]
+environment = SubResource("Environment_u0ero")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=54563096]
+transform = Transform3D(-0.97209394, -0.16935854, 0.16233087, -0.10258246, 0.9291802, 0.35510695, -0.21097508, 0.328545, -0.9206235, 5, 2, -12)
+light_color = Color(1, 0.83, 0.7, 1)
+shadow_enabled = true
+shadow_blur = 1.4
+directional_shadow_blend_splits = true
+directional_shadow_fade_start = 0.764
+directional_shadow_max_distance = 210.8
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1841717433]
+transform = Transform3D(1, 0, 0, 0, 0.544639, 0.8386706, 0, -0.8386706, 0.544639, -6.625, 11.435, 7.5)
+projection = 1
+size = 18.073
+far = 100.0
+
+[node name="GridMap" type="GridMap" parent="." unique_id=1640875449]
+mesh_library = ExtResource("1_aqo8b")
+cell_size = Vector3(1, 0.5, 1)
+data = {
+"cells": PackedInt32Array(65532, 65529, 2, 65532, 65530, 5, 65532, 65531, 5, 65533, 65529, 2, 65533, 65530, 5, 65533, 65531, 5, 65534, 65529, 2, 65534, 65530, 5, 65534, 65531, 8, 65535, 65529, 2, 65535, 65530, 5, 65535, 65531, 8, 0, 65529, 2, 0, 65530, 5, 0, 65531, 8, 1, 65529, 2, 1, 65530, 5, 1, 65531, 5, 1, 65532, 4, 1, 65533, 4, 1, 65534, 4, 2, 65529, 2, 2, 65530, 5, 2, 65531, 5, 2, 65532, 5, 2, 65533, 5, 2, 65534, 5, 3, 65529, 3, 3, 65530, 6, 3, 65531, 6, 3, 65532, 6, 3, 65533, 6, 3, 65534, 6, 65532, 65532, 5, 65532, 65533, 5, 65532, 65534, 5, 65533, 65532, 6, 65533, 65533, 6, 65533, 65534, 6, 65531, 65535, 4, 65531, 0, 4, 65531, 1, 7, 65532, 65535, 5, 65532, 0, 5, 65532, 1, 8, 65533, 65535, 5, 65533, 0, 5, 65533, 1, 8, 65534, 65535, 2, 65534, 0, 5, 65534, 1, 8, 65535, 65535, 2, 65535, 0, 5, 65535, 1, 8, 0, 65535, 2, 0, 0, 5, 0, 1, 8, 1, 65535, 5, 1, 0, 5, 1, 1, 8, 2, 65535, 5, 2, 0, 5, 2, 1, 8, 3, 65535, 6, 3, 0, 6, 3, 1, 9, 65531, 65529, 1, 65531, 65530, 4, 65531, 65531, 4, 65531, 65532, 4, 65531, 65533, 4, 65531, 65534, 4, 65534, 65532, 20, 0, 65532, 1441812, 65534, 65534, 1048596, 0, 65534, 655380, 131068, 65529, 22, 131068, 65530, 22, 131068, 65531, 21, 131069, 65529, 21, 131069, 65530, 21, 131069, 65531, 21, 131070, 65529, 21, 131070, 65530, 21, 131070, 65531, 21, 131071, 65529, 21, 131071, 65530, 21, 131071, 65531, 21, 65536, 65529, 22, 65536, 65530, 22, 65536, 65531, 21, 65537, 65529, 22, 65537, 65530, 22, 65537, 65531, 21, 65537, 65532, 21, 65537, 65533, 21, 65537, 65534, 22, 65538, 65529, 22, 65538, 65530, 22, 65538, 65531, 21, 65538, 65532, 21, 65538, 65533, 21, 65538, 65534, 22, 65539, 65529, 22, 65539, 65530, 22, 65539, 65531, 21, 65539, 65532, 21, 65539, 65533, 21, 65539, 65534, 21, 131068, 65532, 21, 131068, 65533, 21, 131068, 65534, 21, 131069, 65532, 21, 131069, 65533, 21, 131069, 65534, 21, 131067, 65535, 21, 131067, 0, 21, 131067, 1, 21, 131068, 65535, 21, 131068, 0, 22, 131068, 1, 22, 131069, 65535, 21, 131069, 0, 22, 131069, 1, 22, 131070, 65535, 21, 131070, 0, 21, 131070, 1, 21, 131071, 65535, 21, 131071, 0, 21, 131071, 1, 21, 65536, 65535, 22, 65536, 0, 22, 65536, 1, 21, 65537, 65535, 22, 65537, 0, 22, 65537, 1, 21, 65538, 65535, 22, 65538, 0, 22, 65538, 1, 21, 65539, 65535, 21, 65539, 0, 21, 65539, 1, 21, 131067, 65529, 22, 131067, 65530, 22, 131067, 65531, 21, 131067, 65532, 21, 131067, 65533, 21, 131067, 65534, 21)
+}
+metadata/_editor_floor_ = Vector3(0, 1, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=732290278]
+mesh = SubResource("PlaneMesh_i2kt5")
+surface_material_override/0 = SubResource("StandardMaterial3D_4lstu")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1537366437]
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=822756101]
+material = SubResource("ShaderMaterial_i2kt5")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer" unique_id=2009879148]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -40.0
+offset_right = 81.0
+grow_vertical = 0
+
+[node name="DebugCommandLineEdit" type="LineEdit" parent="CanvasLayer/HBoxContainer" unique_id=253838315]
+custom_minimum_size = Vector2(1000, 0)
+layout_mode = 2
+placeholder_text = "type function here..."
+
+[node name="SubmitDebugCommand" type="Button" parent="CanvasLayer/HBoxContainer" unique_id=1153862882]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+text = "[submit]"
+
+[node name="PrintBar" type="RichTextLabel" parent="CanvasLayer" unique_id=628361399]
+custom_minimum_size = Vector2(1000, 250)
+anchors_preset = -1
+anchor_top = 0.75
+anchor_bottom = 0.95
+offset_top = -34.0
+offset_right = 1000.0
+grow_vertical = 0
+bbcode_enabled = true
+
+[node name="AstarPathMaker" type="Node3D" parent="." unique_id=955970199 node_paths=PackedStringArray("target_gridmap")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, 0)
+script = ExtResource("5_3x8p7")
+debug_time_sec = 10
+target_gridmap = NodePath("../GridMap")
+
+[node name="tiles" type="Node3D" parent="." unique_id=1014741621]
+
+[node name="CSGPolygon3D" type="CSGPolygon3D" parent="." unique_id=1188740504]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 1, 0)
+visible = false
+polygon = PackedVector2Array(0, 0, 5, 0, 0, 3)
+depth = 0.22
+
+[node name="Polygons" type="Node3D" parent="." unique_id=776095245]
+
+[connection signal="pressed" from="CanvasLayer/HBoxContainer/SubmitDebugCommand" to="." method="_on_submit_debug_command_pressed"]
