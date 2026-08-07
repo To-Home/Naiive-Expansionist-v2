@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="base_region" format=3 uid="uid://cnsf3xt4hxmvx"]
+
+[ext_resource type="Texture2D" uid="uid://b4se1mirm7rgh" path="res://icon.svg" id="1_affbr"]
+[ext_resource type="Script" uid="uid://dplbpxdhwj8q2" path="res://resources/regions/base_region.gd" id="2_ngy7t"]
+
+[resource]
+script = ExtResource("2_ngy7t")
+region_name = "main_test"
+region_id = 2856133225
+region_shape = PackedVector2Array(0, 0, 1, 0, 2, 0)
+icon = ExtResource("1_affbr")

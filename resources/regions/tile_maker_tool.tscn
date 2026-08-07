@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://dmfyo83reyen"]
+
+[ext_resource type="Script" uid="uid://f2q5s6frxhe5" path="res://resources/regions/tile_maker_tool.gd" id="1_hbrvk"]
+[ext_resource type="Texture2D" uid="uid://b4se1mirm7rgh" path="res://icon.svg" id="2_7piv8"]
+
+[node name="TileMakerTool" type="Node3D" unique_id=747508460]
+script = ExtResource("1_hbrvk")
+visualize_region = null
+reset_visual_region = null
+region_name = "main_test"
+region_id = 2856133225
+region_shape = PackedVector2Array(0, 0, 1, 0, 2, 0)
+icon = ExtResource("2_7piv8")

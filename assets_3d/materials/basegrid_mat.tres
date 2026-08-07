@@ -3,3 +3,6 @@
 [resource]
 albedo_color = Color(0.487073, 0.44245464, 0.41505206, 1)
 metallic_specular = 0.0
+stencil_flags = 2
+stencil_color = Color(1, 0.19, 0.19, 1)
+stencil_outline_thickness = 0.025

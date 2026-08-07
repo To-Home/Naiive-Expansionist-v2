@@ -37,104 +37,184 @@ func get_cell_size(grid: GridMap) -> int:
 	
 	return global_pos2.x - global_pos1.x
 	
-	
+
+#CHANGE ORDER TO DRAW THE SHAPES FIRST, AND DRAW THE LINES BASED ON THE SPAWNED SHAPES
+#should_connect_edge SHOULD OBVIOUSLY CHANGE, TO CHECK THE TILE DATA INSTEAD
+#run a for loop in tile data keys, then a nested loop for each coordinate, deciding to draw a line or not.
+
 func setup_points():
-	var all_cells = target_gridmap.get_used_cells()
-	var cell_size = get_cell_size(target_gridmap)
-	
-	for coordinate in all_cells:
-		
-		#RUN ONLY FOR 2ND LAYER
-		if coordinate.y == 1:
-			
-			#RUN ONLY FOR PLACEHOLDER GRIDS
-			if target_gridmap.get_cell_item(coordinate) >= 21:
-				#coordinate.y# += 1
-				#x.x -= float(get_cell_size(target_gridmap))/2
-				#x.z += float(get_cell_size(target_gridmap))/2
-				var local_pos = target_gridmap.map_to_local(coordinate)
-				var global_pos = target_gridmap.to_global(local_pos)
-				
-				#global_pos.x -= float(get_cell_size(target_gridmap))/2
-				#global_pos.z -= float(get_cell_size(target_gridmap))/2
-				
-				var start_x = global_pos.x - (cell_size / 2.0)
-				var start_z = global_pos.z - (cell_size / 2.0)
-				var y_pos = global_pos.y
-				
-				# Define all 4 corners
-				var top_left = Vector3(start_x, y_pos, start_z)
-				var top_right = Vector3(start_x + cell_size, y_pos, start_z)
-				var bottom_left = Vector3(start_x, y_pos, start_z + cell_size)
-				var bottom_right = Vector3(start_x + cell_size, y_pos, start_z + cell_size)
-				
-				var id_tl = _get_id(top_left)
-				var id_tr = _get_id(top_right)
-				var id_bl = _get_id(bottom_left)
-				var id_br = _get_id(bottom_right)
-				
-				
-				# AStar ignores add_point if the ID already exists, so this safely merges adjacent cell corners
-				astar.add_point(id_tl, top_left)
-				astar.add_point(id_tr, top_right)
-				astar.add_point(id_bl, bottom_left)
-				astar.add_point(id_br, bottom_right)
-				
-				
-				# Define neighbors based on GridMap coordinates (adjust if your axes differ)
-				var neighbor_top = coordinate + Vector3i(0, 0, -1)
-				var neighbor_right = coordinate + Vector3i(1, 0, 0)
-				var neighbor_bottom = coordinate + Vector3i(0, 0, 1)
-				var neighbor_left = coordinate + Vector3i(-1, 0, 0)
-				
-				
-				# Top Edge
-				if should_connect_edge(target_gridmap.get_cell_item(coordinate), target_gridmap.get_cell_item(neighbor_top)):
-					astar.connect_points(id_tl, id_tr)
-					print(coordinate, neighbor_top)
-					
-				# Right Edge
-				if should_connect_edge(target_gridmap.get_cell_item(coordinate), target_gridmap.get_cell_item(neighbor_right)):
-					astar.connect_points(id_tr, id_br)
-					
-				# Bottom Edge
-				if should_connect_edge(target_gridmap.get_cell_item(coordinate), target_gridmap.get_cell_item(neighbor_bottom)):
-					astar.connect_points(id_br, id_bl)
-					
-				# Left Edge
-				if should_connect_edge(target_gridmap.get_cell_item(coordinate), target_gridmap.get_cell_item(neighbor_left)):
-					astar.connect_points(id_bl, id_tl)
-					
-					
-				## Connect ONLY the perimeter of this specific occupied cell
-				#astar.connect_points(id_tl, id_tr) # Top edge
-				#astar.connect_points(id_tr, id_br) # Right edge
-				#astar.connect_points(id_br, id_bl) # Bottom edge
-				#astar.connect_points(id_bl, id_tl) # Left edge
-				
-				draw_debug_lines()
-				
-				
-				
-				#var corner1 = Vector3(global_pos.x + get_cell_size(target_gridmap), global_pos.y, global_pos.z)
-				#var corner2 = Vector3(global_pos.x, global_pos.y, global_pos.z + get_cell_size(target_gridmap))
-				#var corner3 = Vector3(global_pos.x + get_cell_size(target_gridmap), global_pos.y, global_pos.z + get_cell_size(target_gridmap))
-				#
-				#astar.add_point(_get_id(global_pos), global_pos)
-				#astar.add_point(_get_id(corner1), corner1)
-				#astar.add_point(_get_id(corner2), corner2)
-				#astar.add_point(_get_id(corner3), corner3)
-				
-				#print("added point, ", global_pos)
-	
-	
-	#save_tile_shapes_as_data()
-	
 	gen_map_dic_1()
 	spawn_big_tiles()
 	debug_draw_tile_data()
-		
-		#connect_points()
+	
+	#var all_cells = target_gridmap.get_used_cells()
+	var cell_size = get_cell_size(target_gridmap)
+	
+	#CHECK ALL BLOCS
+	for keys in tile_data.keys():
+
+		#THEN CHECK ALL COORDINATES IN EACH BLOCK
+		for coordinate in tile_data[keys]["coordinates"]:
+			var global_pos = coordinate
+
+			#global_pos.x -= float(get_cell_size(target_gridmap))/2
+			#global_pos.z -= float(get_cell_size(target_gridmap))/2
+			
+			var start_x = global_pos.x - (cell_size / 2.0)
+			var start_z = global_pos.z - (cell_size / 2.0)
+			var y_pos = global_pos.y
+			
+			# Define all 4 corners
+			var top_left = Vector3(start_x, y_pos, start_z)
+			var top_right = Vector3(start_x + cell_size, y_pos, start_z)
+			var bottom_left = Vector3(start_x, y_pos, start_z + cell_size)
+			var bottom_right = Vector3(start_x + cell_size, y_pos, start_z + cell_size)
+			
+			#if tile_data[keys]["coordinates"].find(coordinate) == 0:
+				#DebugDraw3D.draw_sphere(top_left, 0.5, Color.RED, debug_time_sec)
+				#DebugDraw3D.draw_sphere(top_right,  0.5, Color.RED, debug_time_sec)
+				#DebugDraw3D.draw_sphere(bottom_left, 0.5, Color.RED, debug_time_sec)
+				#DebugDraw3D.draw_sphere(bottom_right, 0.5, Color.RED, debug_time_sec)
+				
+			var id_tl = _get_id(top_left)
+			var id_tr = _get_id(top_right)
+			var id_bl = _get_id(bottom_left)
+			var id_br = _get_id(bottom_right)
+			
+			
+			# AStar ignores add_point if the ID already exists, so this safely merges adjacent cell corners
+			astar.add_point(id_tl, top_left)
+			astar.add_point(id_tr, top_right)
+			astar.add_point(id_bl, bottom_left)
+			astar.add_point(id_br, bottom_right)
+			
+			
+			# Define neighbors based on GridMap coordinates
+			var neighbor_top = coordinate + Vector3(0, 0, -1)
+			var neighbor_right = coordinate + Vector3(1, 0, 0)
+			var neighbor_bottom = coordinate + Vector3(0, 0, 1)
+			var neighbor_left = coordinate + Vector3(-1, 0, 0)
+			
+			
+			# Top Edge
+			if should_connect_edge_tiledata_based(keys, neighbor_top):
+				astar.connect_points(id_tl, id_tr)
+				#print(keys, neighbor_top)
+				
+			# Right Edge
+			if should_connect_edge_tiledata_based(keys, neighbor_right):
+				astar.connect_points(id_tr, id_br)
+				
+			# Bottom Edge
+			if should_connect_edge_tiledata_based(keys, neighbor_bottom):
+				astar.connect_points(id_br, id_bl)
+				
+			# Left Edge
+			if should_connect_edge_tiledata_based(keys, neighbor_left):
+				astar.connect_points(id_bl, id_tl)
+				
+				
+			## Connect ONLY the perimeter of this specific occupied cell
+			#astar.connect_points(id_tl, id_tr) # Top edge
+			#astar.connect_points(id_tr, id_br) # Right edge
+			#astar.connect_points(id_br, id_bl) # Bottom edge
+			#astar.connect_points(id_bl, id_tl) # Left edge
+			
+			draw_debug_lines()
+			
+			
+	
+	#for coordinate in all_cells:
+		#
+		##RUN ONLY FOR 2ND LAYER
+		#if coordinate.y == 1:
+			#
+			##RUN ONLY FOR PLACEHOLDER GRIDS
+			#if target_gridmap.get_cell_item(coordinate) >= 21:
+				##coordinate.y# += 1
+				##x.x -= float(get_cell_size(target_gridmap))/2
+				##x.z += float(get_cell_size(target_gridmap))/2
+				#var local_pos = target_gridmap.map_to_local(coordinate)
+				#var global_pos = target_gridmap.to_global(local_pos)
+				#
+				##global_pos.x -= float(get_cell_size(target_gridmap))/2
+				##global_pos.z -= float(get_cell_size(target_gridmap))/2
+				#
+				#var start_x = global_pos.x - (cell_size / 2.0)
+				#var start_z = global_pos.z - (cell_size / 2.0)
+				#var y_pos = global_pos.y
+				#
+				## Define all 4 corners
+				#var top_left = Vector3(start_x, y_pos, start_z)
+				#var top_right = Vector3(start_x + cell_size, y_pos, start_z)
+				#var bottom_left = Vector3(start_x, y_pos, start_z + cell_size)
+				#var bottom_right = Vector3(start_x + cell_size, y_pos, start_z + cell_size)
+				#
+				#var id_tl = _get_id(top_left)
+				#var id_tr = _get_id(top_right)
+				#var id_bl = _get_id(bottom_left)
+				#var id_br = _get_id(bottom_right)
+				#
+				#
+				## AStar ignores add_point if the ID already exists, so this safely merges adjacent cell corners
+				#astar.add_point(id_tl, top_left)
+				#astar.add_point(id_tr, top_right)
+				#astar.add_point(id_bl, bottom_left)
+				#astar.add_point(id_br, bottom_right)
+				#
+				#
+				## Define neighbors based on GridMap coordinates (adjust if your axes differ)
+				#var neighbor_top = coordinate + Vector3i(0, 0, -1)
+				#var neighbor_right = coordinate + Vector3i(1, 0, 0)
+				#var neighbor_bottom = coordinate + Vector3i(0, 0, 1)
+				#var neighbor_left = coordinate + Vector3i(-1, 0, 0)
+				#
+				#
+				## Top Edge
+				#if should_connect_edge(target_gridmap.get_cell_item(coordinate), target_gridmap.get_cell_item(neighbor_top)):
+					#astar.connect_points(id_tl, id_tr)
+					#print(coordinate, neighbor_top)
+					#
+				## Right Edge
+				#if should_connect_edge(target_gridmap.get_cell_item(coordinate), target_gridmap.get_cell_item(neighbor_right)):
+					#astar.connect_points(id_tr, id_br)
+					#
+				## Bottom Edge
+				#if should_connect_edge(target_gridmap.get_cell_item(coordinate), target_gridmap.get_cell_item(neighbor_bottom)):
+					#astar.connect_points(id_br, id_bl)
+					#
+				## Left Edge
+				#if should_connect_edge(target_gridmap.get_cell_item(coordinate), target_gridmap.get_cell_item(neighbor_left)):
+					#astar.connect_points(id_bl, id_tl)
+					#
+					#
+				### Connect ONLY the perimeter of this specific occupied cell
+				##astar.connect_points(id_tl, id_tr) # Top edge
+				##astar.connect_points(id_tr, id_br) # Right edge
+				##astar.connect_points(id_br, id_bl) # Bottom edge
+				##astar.connect_points(id_bl, id_tl) # Left edge
+				#
+				#draw_debug_lines()
+				#
+				#
+				#
+				##var corner1 = Vector3(global_pos.x + get_cell_size(target_gridmap), global_pos.y, global_pos.z)
+				##var corner2 = Vector3(global_pos.x, global_pos.y, global_pos.z + get_cell_size(target_gridmap))
+				##var corner3 = Vector3(global_pos.x + get_cell_size(target_gridmap), global_pos.y, global_pos.z + get_cell_size(target_gridmap))
+				##
+				##astar.add_point(_get_id(global_pos), global_pos)
+				##astar.add_point(_get_id(corner1), corner1)
+				##astar.add_point(_get_id(corner2), corner2)
+				##astar.add_point(_get_id(corner3), corner3)
+				#
+				##print("added point, ", global_pos)
+	#
+	#
+	##save_tile_shapes_as_data()
+	#
+	#
+		#
+		##connect_points()
 
 var big_tiles = [22]
 
@@ -144,6 +224,14 @@ func is_big_tile(id: int) -> bool:
 		
 	else:
 		return false
+
+func should_connect_edge_tiledata_based(tiledata_key: Vector3, neighbor_pos: Vector3) -> bool:
+	# If tiledata key of current pos has target pos, dont draw line as they are connected bloc.
+	if tile_data[tiledata_key]["coordinates"].has(neighbor_pos) == true:
+		return false
+	else:
+		return true
+
 
 func should_connect_edge(current_item: int, neighbor_item: int) -> bool:
 	# If the current tile is an isolated tile, it ALWAYS draws its full perimeter
@@ -231,7 +319,8 @@ func gen_map_dic_1():
 	
 func spawn_big_tiles():
 	#temp save as keys will be deleted in the for loop
-	var tempkeys = tile_data.keys()
+	var tempkeys = tile_data.keys().duplicate(true)
+	#shuffle order for a bit of randomness
 	tempkeys.shuffle()
 	for keys in tempkeys:
 		if tile_data.keys().has(keys) == true:
@@ -287,113 +376,6 @@ func debug_draw_tile_data():
 		
 	print(tile_data)
 	print(tile_data.keys().size())
-
-
-
-func save_tile_shapes_as_data():
-	tile_data.clear()
-	var all_registered_pos : Array
-	
-	for pos in target_gridmap.get_used_cells():
-		
-		if pos.y == 1:
-			
-			var connected_tiles : Array
-			
-			if is_big_tile(target_gridmap.get_cell_item(pos)) == false:
-				
-				var local_pos = target_gridmap.map_to_local(pos)
-				var global_pos = target_gridmap.to_global(local_pos)
-				
-				global_pos.y += 0.5
-				
-				connected_tiles.append(global_pos)
-				all_registered_pos.append(global_pos)
-				
-				connected_tiles.sort()
-				
-				tile_data[tile_data.size()] = {
-					"coordinates": connected_tiles,
-					"type": 0,
-					"owner": 0,
-					"color": Color(randf_range(0,1),randf_range(0,1),randf_range(0,1), 1) #DEBUG PURPOSE
-				}
-				
-			elif is_big_tile(target_gridmap.get_cell_item(pos)) == true:
-				
-				append_adj_big_tiles(pos, connected_tiles)
-				
-				#var duplicate = false
-				#
-				#for x in connected_tiles:
-					#var local_pos = target_gridmap.map_to_local(x)
-					#var global_pos = target_gridmap.to_global(local_pos)
-						#
-					#if all_registered_pos.has(global_pos) == false:
-						##global_pos.y += 2
-						#
-						#all_registered_pos.append(global_pos)
-						#
-					#else:
-						#duplicate = true
-						
-				#if duplicate == false:
-				connected_tiles.sort()
-				var is_dup = false
-				for keys in tile_data.keys():
-					if tile_data[keys]["coordinates"] == connected_tiles:
-						is_dup = true
-				
-				if is_dup == false:
-					tile_data[tile_data.size()] = {
-					"coordinates": connected_tiles,
-					"type": 0,
-					"owner": 0,
-					"color": Color(randf_range(0,1),randf_range(0,1),randf_range(0,1), 1) #DEBUG PURPOSE
-				}
-	
-	for keys in tile_data.keys():
-		
-		DebugDraw3D.draw_points(tile_data[keys]["coordinates"], DebugDraw3D.POINT_TYPE_SQUARE, 0.5, tile_data[keys]["color"], debug_time_sec)
-		print("point drawn!")
-		
-	print(tile_data)
-	print(tile_data.keys().size())
-				#if has appendable adj tile, loop til unavailable
-	
-	
-
-
-func append_adj_big_tiles(ref_pos: Vector3i, connected_tiles : Array) -> Array:
-	
-	var local_pos = target_gridmap.map_to_local(ref_pos)
-	var global_pos = target_gridmap.to_global(local_pos)
-	
-	global_pos.y += 0.5
-	
-	if connected_tiles.has(global_pos) == false:
-		connected_tiles.append(global_pos)
-		
-		print("appended big tile for ", global_pos)
-		
-	var neighbor_top = ref_pos + Vector3i(0, 0, -1)
-	var neighbor_right = ref_pos + Vector3i(1, 0, 0)
-	var neighbor_bottom = ref_pos + Vector3i(0, 0, 1)
-	var neighbor_left = ref_pos + Vector3i(-1, 0, 0)
-	
-	var adj_tiles = [neighbor_top,neighbor_right,neighbor_bottom,neighbor_left]
-	
-	for tilepos in adj_tiles:
-		if is_big_tile(target_gridmap.get_cell_item(tilepos)) == true:
-			var ref_point = tilepos
-			var local_tpos = target_gridmap.map_to_local(ref_point)
-			var global_tpos = target_gridmap.to_global(local_tpos)
-			global_tpos.y += 0.5
-			
-			if connected_tiles.has(global_tpos) == false:
-				append_adj_big_tiles(tilepos, connected_tiles)
-				
-	return connected_tiles
 	
 @onready var polygons: Node3D = $"../Polygons"
 

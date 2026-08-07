@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://ch5l3ov0v3d83"]
+
+[ext_resource type="Script" uid="uid://cmh2fgp11ibkw" path="res://resources/regions/visual_tile.gd" id="1_cpe30"]
+
+[node name="visual_tile" type="Node3D" unique_id=847181560]
+script = ExtResource("1_cpe30")

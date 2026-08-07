@@ -1,0 +1,45 @@
+[gd_scene format=4 uid="uid://dhtgfwmr3oaid"]
+
+[ext_resource type="Material" uid="uid://cf1vwnri1l4ig" path="res://assets_3d/materials/basegrid_mat.tres" id="1_02cx2"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2o3k2"]
+resource_name = "Material.029"
+cull_mode = 2
+metallic = 0.31117827
+roughness = 0.7583082
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_y74ky"]
+_surfaces = [{
+"aabb": AABB(-0.5, -0.25006106, -0.5, 1, 0.50012213, 1),
+"format": 34896613377,
+"index_count": 36,
+"index_data": PackedByteArray("AAABAAIAAAADAAEAAwAAAAQAAwAEAAUABQAEAAYABQAGAAcABwACAAEABwAGAAIAAQAIAAcAAQAJAAgABgAKAAIABgALAAoA"),
+"name": "Material.029",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 12,
+"vertex_data": PackedByteArray("AAAAAP//AAAAAP//AAAAAAAA/////wAAAAAAAAAAAAD//wAA//8AAP//AAAAAAAA////////AAD/////AAAAAP//EAAAAAAAAAAQAAAAAAAAABAA//8AAP//EAD//wAA")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_bbkmn"]
+resource_name = "gridmap_base_Cube_038"
+_surfaces = [{
+"aabb": AABB(-0.5, -0.25006106, -0.5, 1, 0.50012213, 1),
+"attribute_data": PackedByteArray("/1////+f/7//n////1//v/9f/3//n/8//5//f/9f/z//n/9//9//P//f/3//n/8//5//P//f/z//3/8//5//P//f/3//n/9//5//f//f/3//X/+//1//P/9f/3//X///"),
+"format": 34896613399,
+"index_count": 36,
+"index_data": PackedByteArray("AAABAAIAAAADAAEABAAFAAYABAAHAAUACAAJAAoACAALAAkADAANAA4ADAAPAA0AEAARABIAEAATABEAFAAVABYAFAAXABUA"),
+"material": SubResource("StandardMaterial3D_2o3k2"),
+"name": "Material.029",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 24,
+"vertex_data": PackedByteArray("AAAAAP//VNUAAP//AABU1QAA/////1TVAAAAAAAAVNX//wAAAABU1f///////1TV/////wAAVNX//wAA//9U1f////8AAP//AAD///////8AAP//AAD//////////////////////n8AABAA///+fwAA//////5///8QAP///n8AAP//AAD/////EAAAAP///////wAA//8AABAAAAD//wAAAAAAAP+///8AAP///7///wAAAAD/vwAAAAD///+/VNVU1VTVVNVU1VTVVNVU1aoqqiqqKqoqqiqqKqoqqir/f/+//3//v/9//7//f/+//3////9/////f////3///////3////9/////f////38AAP9/AAD/fwAA/38AAP9/")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_y74ky")
+
+[node name="015Cube_vert" type="MeshInstance3D" unique_id=1166646846]
+mesh = SubResource("ArrayMesh_bbkmn")
+surface_material_override/0 = ExtResource("1_02cx2")
