@@ -38,13 +38,19 @@ extends Node3D
 
 @export var region_id : int
 
+@export var tooltip_name : String
+@export var tooltip_desc : String
+
+
 @export var region_shape: PackedVector2Array
 
 @export var region_mesh : Dictionary
 
 @export var icon : Texture
 
-@export var action_on_conquered : Callable
+@export var action_on_conquer: Array[region_action]
+
+@export var action_on_interact: Array[region_action]
 
 func _save_new_region():
 	if FileAccess.file_exists("res://resources/regions/all_regions/" + str(region_id) + ".tres") == false:
@@ -55,9 +61,13 @@ func _save_new_region():
 		
 		new_region.region_name = region_name
 		new_region.region_id = region_id
+		new_region.tooltip_name = tooltip_name
+		new_region.tooltip_desc = tooltip_desc
 		new_region.region_shape = region_shape
 		new_region.region_mesh = region_mesh
 		new_region.icon = icon
+		new_region.action_on_conquer = action_on_conquer
+		new_region.action_on_interact = action_on_interact
 		
 		ResourceSaver.save(new_region, save_path)
 		
@@ -65,9 +75,10 @@ func _save_new_region():
 		print(name + " ERROR: REGION ID ALREADY EXISTS.")
 
 func _test_visualize_region():
-	var new = load("res://resources/regions/visual_tile.tscn")
+	var new = preload("res://resources/regions/visual_tile.tscn")
 	var visual_region_scene = new.instantiate()
 	self.add_child(visual_region_scene)
+	visual_region_scene.gen_region(region_shape)
 	
 func _reset_test_region():
 	for child in get_children():

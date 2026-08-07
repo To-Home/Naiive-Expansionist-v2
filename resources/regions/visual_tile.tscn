@@ -2,5 +2,31 @@
 
 [ext_resource type="Script" uid="uid://cmh2fgp11ibkw" path="res://resources/regions/visual_tile.gd" id="1_cpe30"]
 
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_pf3nd"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_l83aa"]
+sky_material = SubResource("ProceduralSkyMaterial_pf3nd")
+
+[sub_resource type="Environment" id="Environment_7ic12"]
+background_mode = 2
+sky = SubResource("Sky_l83aa")
+glow_enabled = true
+
 [node name="visual_tile" type="Node3D" unique_id=847181560]
 script = ExtResource("1_cpe30")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=2061145800]
+environment = SubResource("Environment_7ic12")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=464286737]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+visible = false
+shadow_enabled = true
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=644284149]
+transform = Transform3D(1, 0, 0, 0, 0.544639, 0.8386706, 0, -0.8386706, 0.544639, 0, 2, 2)
+visible = false
+projection = 1
+size = 8.674

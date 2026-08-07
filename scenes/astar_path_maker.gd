@@ -52,6 +52,7 @@ func setup_points():
 	
 	#CHECK ALL BLOCS
 	for keys in tile_data.keys():
+		
 
 		#THEN CHECK ALL COORDINATES IN EACH BLOCK
 		for coordinate in tile_data[keys]["coordinates"]:
@@ -122,7 +123,7 @@ func setup_points():
 			
 			draw_debug_lines()
 			
-			
+	spawn_visual_tiles()
 	
 	#for coordinate in all_cells:
 		#
@@ -216,6 +217,24 @@ func setup_points():
 		#
 		##connect_points()
 
+func spawn_visual_tiles():
+	print(tile_data.keys())
+	for keys in tile_data:
+		var region_shape : PackedVector2Array 
+		for coor in tile_data[keys]["coordinates"]:
+			region_shape.append(Vector2(coor.x - keys.x, coor.z - keys.z))
+		var new_tile : visual_tile = preload("res://resources/regions/visual_tile.tscn").instantiate()
+		polygons.add_child(new_tile)
+		temp_tile_saver.append(new_tile)
+		
+		new_tile.global_position = keys
+		new_tile.global_position.y = 0.4
+		new_tile.gen_region(region_shape)
+	
+	for pos in target_gridmap.get_used_cells():
+		if pos.y == 1:
+			target_gridmap.set_cell_item(pos, -1)
+			
 var big_tiles = [22]
 
 func is_big_tile(id: int) -> bool:
@@ -281,6 +300,9 @@ var tile_pool : Array[PackedVector2Array] = [PackedVector2Array([
 	
 	PackedVector2Array([
 	Vector2(0,0),Vector2(1,0),Vector2(0,1)]),
+	
+	PackedVector2Array([
+	Vector2(0,0),Vector2(1,0),Vector2(0,1),Vector2(1,1),Vector2(2,1)]),
 	
 	]
 
@@ -350,7 +372,8 @@ func check_if_can_spawn_tile(pos: Vector3, shape: PackedVector2Array) -> bool:
 				can_spawn = false
 				
 	return can_spawn
-	
+
+var temp_tile_saver : Array
 func spawn_tile(pos: Vector3, shape: PackedVector2Array):
 
 	#check all expanding positions;
@@ -361,6 +384,7 @@ func spawn_tile(pos: Vector3, shape: PackedVector2Array):
 			
 			tile_data[pos]["coordinates"].append(target_pos)
 			
+		
 			#tile_data[pos]["type"] = UPDATE TYPE HERE
 		
 		
@@ -371,7 +395,7 @@ func debug_draw_tile_data():
 		DebugDraw3D.draw_text(tile_data[keys]["coordinates"][0], str(tile_data.keys().find(keys)), 100, tile_data[keys]["color"],debug_time_sec)
 		
 		DebugDraw3D.draw_points(tile_data[keys]["coordinates"], DebugDraw3D.POINT_TYPE_SQUARE, 0.5, tile_data[keys]["color"], debug_time_sec)
-		print("point drawn!")
+		#print("point drawn!")
 		
 		
 	print(tile_data)
@@ -379,37 +403,13 @@ func debug_draw_tile_data():
 	
 @onready var polygons: Node3D = $"../Polygons"
 
-@export var reset_poly : bool = false:
+@export var reset_tiles : bool = false:
 	set(value):
 		if value == true:
-			reset_poly = false
+			reset_tiles = false
 			reset_polygon()
 
 
-func draw_polygon(coordinates : PackedVector2Array):
-	var new = CSGPolygon3D.new()
-	#var newpoly = new.instantiate()
-	polygons.add_child(new)
-	
-	new.polygon.clear()
-	
-	#coordinates.append(Vector2(0,0))
-	#coordinates.append(Vector2(5,0))
-	#coordinates.append(Vector2(0,3))
-	
-	new.polygon = coordinates
-	
-	new.position = Vector3(coordinates[0].x,1,coordinates[0].y)
-	
-	new.rotation_degrees.x = -90
-	new.depth = 1.1
-	
-	var mat = StandardMaterial3D.new()
-	mat.albedo_color = Color(randf_range(0.5,1),randf_range(0.5,1),randf_range(0.5,1), 0.3)
-	mat.transparency = 1
-	
-	new.material = mat
-
 func reset_polygon():
-	for child in polygons.get_children():
-		child.queue_free()
+	for tile in temp_tile_saver:
+		tile.queue_free()

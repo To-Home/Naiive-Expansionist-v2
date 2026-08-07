@@ -183,6 +183,8 @@ extends Node3D
 							target_gridmap.set_cell_item(coordinate, 18, 0)
 						elif tl_exist == true and tr_exist == true and bl_exist == false and br_exist == true:
 							target_gridmap.set_cell_item(coordinate, 17, 22)
+						elif tl_exist == true and tr_exist == true and bl_exist == true and br_exist == false:
+							target_gridmap.set_cell_item(coordinate, 17, 0)
 						
 						#CHECK TR_EXIST == TRUE:
 						elif tl_exist == false and tr_exist == true and bl_exist == false and br_exist == false:
@@ -192,9 +194,9 @@ extends Node3D
 						elif tl_exist == false and tr_exist == true and bl_exist == true and br_exist == false:
 							target_gridmap.set_cell_item(coordinate, 19, 22)
 						elif tl_exist == false and tr_exist == true and bl_exist == true and br_exist == true:
-							target_gridmap.set_cell_item(coordinate, 17, 22)
+							target_gridmap.set_cell_item(coordinate, 17, 10)
 						
-						#CHECK TR_EXIST == TRUE:
+						#CHECK else:
 						elif tl_exist == false and tr_exist == false and bl_exist == false and br_exist == true:
 							target_gridmap.set_cell_item(coordinate, 20, 10)
 						elif tl_exist == false and tr_exist == false and bl_exist == true and br_exist == false:
@@ -350,32 +352,7 @@ extends Node3D
 
 @onready var tiles: Node3D = $tiles
 
-@export var spawn_tiles : bool:
-	set(value):
-		if value == true:
-			spawn_tiles = false
-			
-			var all_cells = target_gridmap.get_used_cells()
-			
-			
 
-			for coordinate in all_cells:
-				
-				if target_gridmap.get_cell_item(coordinate) <= 16:
-				
-					var local_pos = target_gridmap.map_to_local(coordinate)
-					var global_pos = target_gridmap.to_global(local_pos)
-					
-					var new = load("res://resources/tiles/visual_tile.tscn")
-					var new_tile = new.instantiate()
-					
-					tiles.add_child(new_tile)
-					
-					new_tile.global_position = global_pos
-					
-					new_tile.global_position.x -= float(get_cell_size(target_gridmap))/2
-					new_tile.global_position.z -= float(get_cell_size(target_gridmap))/2
-					
 @export var reset_tiles : bool:
 	set(value):
 		if value == true:
@@ -396,7 +373,7 @@ func get_cell_size(grid: GridMap) -> int:
 	
 
 @onready var debug_command_line_edit: LineEdit = $CanvasLayer/HBoxContainer/DebugCommandLineEdit
-@onready var astar_path_maker: Node3D = $AstarPathMaker
+@onready var apm: Node3D = $AstarPathMaker
 
 func _on_submit_debug_command_pressed() -> void:
 	_execute_cheat(debug_command_line_edit.text)

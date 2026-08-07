@@ -43,6 +43,5 @@ blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_iqn12")
 
 [node name="000Cube_0" type="MeshInstance3D" unique_id=699425614]
-transform = Transform3D(1, 0, 0, 0, -1, 8.742278e-08, 0, -8.742278e-08, -1, 0, 0, 0)
 mesh = SubResource("ArrayMesh_cw0f2")
 surface_material_override/0 = ExtResource("1_kldja")
