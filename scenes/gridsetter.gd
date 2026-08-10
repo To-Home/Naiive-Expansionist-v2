@@ -279,7 +279,9 @@ extends Node3D
 		if value == true:
 			save_tiles = false
 			
-			var save_path = "res://resources/maps/"
+			
+			
+			var save_path = "res://contents/maps/maps_resources/"
 			save_path += map_name + ".tres"
 			
 			var new_map = base_map.new()
@@ -406,3 +408,6 @@ func get_target_node() -> Node:
 	# Point this at whatever "self" should mean in your cheats.
 	# Example: the player node, or the current scene root.
 	return get_tree().current_scene
+	
+func _ready() -> void:
+	apm.setup_points()

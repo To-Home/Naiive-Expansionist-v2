@@ -1,7 +1,5 @@
 [gd_scene format=4 uid="uid://cd7baahhhtsod"]
 
-[ext_resource type="Material" uid="uid://cf1vwnri1l4ig" path="res://assets_3d/materials/basegrid_mat.tres" id="1_kldja"]
-
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_g7pet"]
 resource_name = "Material.023"
 cull_mode = 2
@@ -42,6 +40,13 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_iqn12")
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_683f6"]
+albedo_color = Color(0.487073, 0.44245464, 0.41505206, 1)
+metallic_specular = 0.0
+stencil_flags = 2
+stencil_color = Color(1, 0.19, 0.19, 1)
+stencil_outline_thickness = 0.025
+
 [node name="000Cube_0" type="MeshInstance3D" unique_id=699425614]
 mesh = SubResource("ArrayMesh_cw0f2")
-surface_material_override/0 = ExtResource("1_kldja")
+surface_material_override/0 = SubResource("StandardMaterial3D_683f6")

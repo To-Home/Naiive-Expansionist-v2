@@ -6,23 +6,50 @@ class_name visual_tile
 
 @export var sample_region_shape : PackedVector2Array
 
+#to be written by map manager, to connect the visual tile with the dic key
+var my_entry : Vector3
 
 var uni_scale = 0.8
 
 func _input(event: InputEvent) -> void:
-	if event.is_action_pressed("ui_accept"):
-		gen_region(sample_region_shape)
-	if event.is_action_pressed("ui_left"):
-		update_region_color(Color(0.5,0,0,1))
-	if event.is_action_pressed("ui_right"):
-		for tile in all_tiles:
-			print(tile.position)
-	if event.is_action_pressed("ui_up"):
-		print(sample_region_shape)
-		beautify_region(sample_region_shape)
+	if event.is_action_pressed("l_click"):
+		if in_focus == true:
+			update_region_color(Color.INDIAN_RED)
+
+	if event.is_action_pressed("r_click"):
+		if in_focus == true:
+			update_region_color(Color.SKY_BLUE)
+			
+	#if event.is_action_pressed("ui_accept"):
+		#gen_region(sample_region_shape)
+	#if event.is_action_pressed("ui_left"):
+		#update_region_color(Color(0.5,0,0,1))
+	#if event.is_action_pressed("ui_right"):
+		#for tile in all_tiles:
+			#print(tile.position)
+	#if event.is_action_pressed("ui_up"):
+		#print(sample_region_shape)
+		#beautify_region(sample_region_shape)
 		
 #all tiles including ones specified in original pv2array + connection tiles for smoothing
 var all_tiles : Array[MeshInstance3D]
+
+
+
+var in_focus = false
+
+func mouse_entered_tile(target : MeshInstance3D):
+	var mat : StandardMaterial3D = target.get_active_material(0)
+	mat.stencil_mode = BaseMaterial3D.STENCIL_MODE_OUTLINE
+	in_focus = true
+	if Input.is_action_pressed("l_click"):
+		update_region_color(Color.INDIAN_RED)
+	if Input.is_action_pressed("r_click"):
+		update_region_color(Color.SKY_BLUE)
+func mouse_exited_tile(target : MeshInstance3D):
+	var mat : StandardMaterial3D = target.get_active_material(0)
+	mat.stencil_mode = BaseMaterial3D.STENCIL_MODE_DISABLED
+	in_focus = false
 
 func gen_region(reference : PackedVector2Array):
 	for pos in reference:
@@ -31,6 +58,23 @@ func gen_region(reference : PackedVector2Array):
 		self.add_child(new_tile)
 		
 		all_tiles.append(new_tile)
+		
+		var new_area = Area3D.new()
+		new_tile.add_child(new_area)
+		var new_collision = CollisionShape3D.new()
+		new_area.add_child(new_collision)
+		var newbox = BoxShape3D.new()
+		newbox.size = Vector3(1,0.5,1)
+		new_collision.shape = newbox
+		
+		var m_enter_callable: Callable = mouse_entered_tile
+		m_enter_callable = m_enter_callable.bind(new_tile)
+		new_area.connect("mouse_entered", m_enter_callable)
+		
+		var m_exit_callable: Callable = mouse_exited_tile
+		m_exit_callable = m_exit_callable.bind(new_tile)
+		new_area.connect("mouse_exited", m_exit_callable)
+		
 		
 		new_tile.position.x = pos.x
 		new_tile.position.z = pos.y
@@ -41,7 +85,8 @@ func gen_region(reference : PackedVector2Array):
 		
 		var new_mat : StandardMaterial3D = new_tile.get_surface_override_material(0).duplicate(true)
 		new_mat.albedo_color = Color.ANTIQUE_WHITE
-		
+		#new_mat.diffuse_mode = BaseMaterial3D.DIFFUSE_TOON
+		#new_mat.roughness = 0.25
 		new_tile.set_surface_override_material(0, new_mat)
 		
 		

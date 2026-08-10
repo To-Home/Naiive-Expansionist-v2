@@ -223,7 +223,7 @@ func spawn_visual_tiles():
 		var region_shape : PackedVector2Array 
 		for coor in tile_data[keys]["coordinates"]:
 			region_shape.append(Vector2(coor.x - keys.x, coor.z - keys.z))
-		var new_tile : visual_tile = preload("res://resources/regions/visual_tile.tscn").instantiate()
+		var new_tile : visual_tile = preload("res://contents/regions/visual_tile.tscn").instantiate()
 		polygons.add_child(new_tile)
 		temp_tile_saver.append(new_tile)
 		
@@ -307,6 +307,8 @@ var tile_pool : Array[PackedVector2Array] = [PackedVector2Array([
 	]
 
 #function to save every single tiles into tile data
+
+########NOTE: LATER, to reduce dependancy from 3D node (gridmap), read directly from the map resource that has been selected, instead of reading from gridmap.
 func gen_map_dic_1():
 	tile_data.clear()
 	var all_registered_pos : Array
@@ -413,3 +415,58 @@ func debug_draw_tile_data():
 func reset_polygon():
 	for tile in temp_tile_saver:
 		tile.queue_free()
+
+var color_pool = [Color.RED,Color.BLUE,Color.GREEN,Color.ORANGE]
+
+func spawn_soldier(color : Color = color_pool.pick_random()):
+	var new = preload("res://contents/soldier/base_visual_soldier.tscn")
+	var new_soldier : base_visual_soldier = new.instantiate()
+	self.add_child(new_soldier)
+	new_soldier.mycolor = color
+	
+	var all_pos : Array = []
+	
+
+	for x in astar.get_point_ids():
+		all_pos.append(x)
+	
+	var pos = astar.get_point_position(all_pos.pick_random())
+	
+	var has_up = false
+	var has_down = false
+	var has_left = false
+	var has_right = false
+	
+	for x in astar.get_point_ids():
+
+		var ref_pos = astar.get_point_position(x)
+		if ref_pos.x == pos.x - 1 and ref_pos.z == pos.z:
+			has_left = true
+		if ref_pos.x == pos.x + 1 and ref_pos.z == pos.z:
+			has_right = true
+		if ref_pos.z == pos.z - 1 and ref_pos.x == pos.x:
+			has_up = true
+		if ref_pos.z == pos.z + 1 and ref_pos.x == pos.x:
+			has_down = true
+		
+	new_soldier.global_position = pos
+	new_soldier.position.y = 0.6
+	
+	var modifier : float = new_soldier.outer_circle.radius
+	modifier /= 2
+	print("modi ", modifier)
+	print("pos ", pos)
+	
+	print("has_up ", has_up)
+	print("has_down ", has_down)
+	print("has_left ", has_left)
+	print("has_right ", has_right)
+	
+	if has_up == false:
+		new_soldier.global_position.z += modifier
+	if has_down == false:
+		new_soldier.global_position.z -= modifier
+	if has_left == false:
+		new_soldier.global_position.x += modifier
+	if has_right == false:
+		new_soldier.global_position.x -= modifier

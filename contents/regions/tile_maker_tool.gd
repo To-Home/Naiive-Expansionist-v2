@@ -53,8 +53,8 @@ extends Node3D
 @export var action_on_interact: Array[region_action]
 
 func _save_new_region():
-	if FileAccess.file_exists("res://resources/regions/all_regions/" + str(region_id) + ".tres") == false:
-		var save_path = "res://resources/regions/all_regions/"
+	if FileAccess.file_exists("res://contents/regions/regions_resources/" + str(region_id) + ".tres") == false:
+		var save_path = "res://contents/regions/regions_resources/"
 		save_path += str(region_id) + ".tres"
 		
 		var new_region = base_region.new()
@@ -75,7 +75,7 @@ func _save_new_region():
 		print(name + " ERROR: REGION ID ALREADY EXISTS.")
 
 func _test_visualize_region():
-	var new = preload("res://resources/regions/visual_tile.tscn")
+	var new = preload("res://contents/regions/visual_tile.tscn")
 	var visual_region_scene = new.instantiate()
 	self.add_child(visual_region_scene)
 	visual_region_scene.gen_region(region_shape)

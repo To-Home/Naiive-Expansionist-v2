@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://dkpem54p6adkw"]
+
+[ext_resource type="Script" uid="uid://c22mq47w6nlc6" path="res://contents/soldier/base_visual_soldier.gd" id="1_s2j8g"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_s2j8g"]
+resource_local_to_scene = true
+albedo_color = Color(1, 0, 0, 1)
+roughness = 0.2
+stencil_flags = 2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_i2kt5"]
+albedo_color = Color(1, 0, 0, 1)
+roughness = 0.2
+stencil_flags = 2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bhcy8"]
+roughness = 0.25
+
+[node name="BaseVisualSoldier" type="Node3D" unique_id=659432648]
+script = ExtResource("1_s2j8g")
+
+[node name="OuterCircle" type="CSGCylinder3D" parent="." unique_id=565090707]
+radius = 0.45
+height = 0.3
+sides = 64
+material = SubResource("StandardMaterial3D_s2j8g")
+
+[node name="OuterCircleSubtract" type="CSGCylinder3D" parent="OuterCircle" unique_id=578639420]
+operation = 2
+radius = 0.25
+height = 0.563
+sides = 64
+material = SubResource("StandardMaterial3D_i2kt5")
+
+[node name="InnerCircle" type="CSGCylinder3D" parent="." unique_id=834511804]
+radius = 0.4
+height = 0.15
+sides = 64
+material = SubResource("StandardMaterial3D_bhcy8")

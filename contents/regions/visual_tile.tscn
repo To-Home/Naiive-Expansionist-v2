@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://ch5l3ov0v3d83"]
 
-[ext_resource type="Script" uid="uid://cmh2fgp11ibkw" path="res://resources/regions/visual_tile.gd" id="1_cpe30"]
+[ext_resource type="Script" uid="uid://cmh2fgp11ibkw" path="res://contents/regions/visual_tile.gd" id="1_cpe30"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_pf3nd"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
