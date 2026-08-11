@@ -1,0 +1,15 @@
+INGAME NAMING CONVENTIONS;
+
+MAP - refers to ingame maps like US map, ASIA map, etc
+REGIONS - refers to each conquerable making a map. 1x1 is the base size, but sizes could vary.
+TILES - refers to each visual meshes making up a region.
+
+
+FILE NAMING CONVENTIONS;
+region/map file names: hash(branch_name) [e.g. hash(main_port) / hash(dlc1_port) / hash(XXXKnightXXX_port)]
+hashed name is also the ID. this is to prevent ID duplicates when modding is enabled in future
+
+PROGRAMMING NAMING CONVENTIONS;
+
+PRIVATE FUNC/VAR - start with '_', to mark they should be used in that code only.
+

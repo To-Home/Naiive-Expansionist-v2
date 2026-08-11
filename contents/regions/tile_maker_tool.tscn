@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://dmfyo83reyen"]
+
+[ext_resource type="Script" uid="uid://f2q5s6frxhe5" path="res://contents/regions/tile_maker_tool.gd" id="1_4nrl7"]
+[ext_resource type="Texture2D" uid="uid://b4se1mirm7rgh" path="res://icon.svg" id="2_u2sr2"]
+[ext_resource type="Script" uid="uid://diiifksw8ciqa" path="res://contents/regions/region_actions.gd" id="3_m6tir"]
+[ext_resource type="Script" uid="uid://wt78y3lox53e" path="res://contents/regions/region_actions/main_gaingold.gd" id="4_07ia3"]
+
+[sub_resource type="Resource" id="Resource_iu3pb"]
+script = ExtResource("4_07ia3")
+metadata/_custom_type_script = "uid://wt78y3lox53e"
+
+[node name="TileMakerTool" type="Node3D" unique_id=747508460]
+script = ExtResource("1_4nrl7")
+region_name = "main_test"
+region_id = 2856133225
+region_shape = PackedVector2Array(0, 0, 1, 0, 2, 0, 1, 1)
+icon = ExtResource("2_u2sr2")
+action_on_conquer = Array[ExtResource("3_m6tir")]([SubResource("Resource_iu3pb")])

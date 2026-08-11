@@ -1,0 +1,18 @@
+1. paint the grid map and save as a base_map resource. paint 1st layer for silhouette, 2nd layer to mark where certain regions will spawn.
+1.1. if map needs more data (bgm, decorations etc.), extend the resource file.
+
+2. save each tile on the map as individual entries on a dictionary.
+
+3. spawn in random possible irregular shaped regions for each entries that are enabled to spawn those regions, editing the dictionary to save new region info.
+
+4. draw an astar map, drawing a path in between regions to mark where player characters can move through.
+
+5. spawn in region meshes and nodes, based on the resource files that stores each region's data (meshes, id, name, tooltip info, etc.)
+5.1. regions have two files; first a resource, and second a universial 'visual region' node, that sets it self up, updates itself, call up functions, all based on the corresponding resource.
+5.1.1 three files if you consider the region_actions scripts. these will be hooked to the .tres region data.
+5.1.2 might have to think about where id want to store descriptions; could be in the actions scripts where all connected action scripts fill up the descs, but could also be in base_region itself as a fixed approach. could be a mix too.
+5.2. a region maker TOOL script would be pretty useful to generate regions by filling up the inspector, though manual touch would be needed to the genned resources, if these regions have unique functions.
+
+
+6. if ever the map gets edited while in game, first the dictionary and the astar file in the main map script should get updated, and then the visual regions will get updated.
+6.1. obviously, the resource files (map resource, region resource) will not get updated in the run time. only the overarching map manager node and the visual region nodes.

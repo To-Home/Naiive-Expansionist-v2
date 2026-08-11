@@ -564,7 +564,6 @@ func _draw_array_of_boxes():
 		DebugDraw3D.clear_all();
 		timer_cubes = 0;
 
-
 func _ready() -> void:
 	print("DebugDraw3D version: ", DebugDrawManager.get_addon_version_str(), " ", DebugDrawManager.get_addon_version())
 	

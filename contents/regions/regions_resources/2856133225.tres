@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="base_region" format=3 uid="uid://cnsf3xt4hxmvx"]
+
+[ext_resource type="Texture2D" uid="uid://b4se1mirm7rgh" path="res://icon.svg" id="1_affbr"]
+[ext_resource type="Script" uid="uid://diiifksw8ciqa" path="res://contents/regions/region_actions.gd" id="1_ngy7t"]
+[ext_resource type="Script" uid="uid://dplbpxdhwj8q2" path="res://contents/regions/base_region.gd" id="2_ngy7t"]
+[ext_resource type="Script" uid="uid://wt78y3lox53e" path="res://contents/regions/region_actions/main_gaingold.gd" id="2_sv35i"]
+
+[sub_resource type="Resource" id="Resource_iu3pb"]
+script = ExtResource("2_sv35i")
+metadata/_custom_type_script = "uid://wt78y3lox53e"
+
+[resource]
+script = ExtResource("2_ngy7t")
+region_name = "main_test_mine"
+region_id = 2856133225
+region_shape = PackedVector2Array(0, 0, 1, 0, 2, 0)
+tooltip_name = "Mine"
+tooltip_desc = "Gain +3 gold at the start of every turn"
+icon = ExtResource("1_affbr")
+action_on_conquer = Array[ExtResource("1_ngy7t")]([SubResource("Resource_iu3pb")])

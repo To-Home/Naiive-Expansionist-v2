@@ -1,0 +1,45 @@
+[gd_scene format=4 uid="uid://d8ps2wmpf2yf"]
+
+[ext_resource type="Material" uid="uid://cf1vwnri1l4ig" path="res://assets_3d/materials/basegrid_mat.tres" id="1_e61wt"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_13jwk"]
+resource_name = "Material.028"
+cull_mode = 2
+metallic = 0.31117827
+roughness = 0.7583082
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_4s73g"]
+_surfaces = [{
+"aabb": AABB(-0.5, -0.25006106, -0.5, 1, 0.50012213, 1),
+"format": 34359742465,
+"index_count": 36,
+"index_data": PackedByteArray("AAABAAIAAAADAAEAAwAAAAQAAwAEAAUABQAEAAYAAQAGAAIABgAHAAIABgAIAAcABQAGAAkAAQAJAAYAAQAKAAkAAQALAAoA"),
+"name": "Material.028",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 12,
+"vertex_data": PackedByteArray("AAAAvwEIgL4AAAC/AAAAPwEIgD4AAAC/AAAAvwEIgD4AAAC/AAAAPwEIgL4AAAC/AAAAvwEIgL4AAAA/AAAAPwEIgL4AAAA/AAAAvwEIgD4AAAA/AAAAv/7vf74AAAC/AAAAv/7vf74AAAA/AAAAPwEIgD4AAAA/AAAAP/7vf74AAAA/AAAAP/7vf74AAAC/")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_0g850"]
+resource_name = "gridmap_base_Cube_037"
+_surfaces = [{
+"aabb": AABB(-0.5, -0.25006106, -0.5, 1, 0.50012213, 1),
+"attribute_data": PackedByteArray("AADAPgAAQD8AACA/AAAAPwAAID8AAEA/AADAPgAAAD8AAMA+AACAPgAAID8AAAAAAAAgPwAAgD4AAMA+AAAAAAAAID8AAAA/AABgPwAAgD4AAGA/AAAAPwAAID8AAIA+AAAgPwAAAD8AACA/AACAPgAAID8AAIA+AAAgPwAAAD8AAGA/AACAPgAAYD8AAAA/AABgPwAAAD8AAGA/AACAPgAAwD4AAAA/AADAPgAAAAAAAMA+AACAPgAAwD4AAEA/"),
+"format": 34359742487,
+"index_count": 36,
+"index_data": PackedByteArray("AAABAAIAAAADAAEABAAFAAYABAAHAAUACAAJAAoACAALAAkADAANAA4ADAAPAA0AEAARABIAEAATABEAFAAVABYAFAAXABUA"),
+"material": SubResource("StandardMaterial3D_13jwk"),
+"name": "Material.028",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 24,
+"vertex_data": PackedByteArray("AAAAvwEIgL4AAAC/AAAAPwEIgD4AAAC/AAAAvwEIgD4AAAC/AAAAPwEIgL4AAAC/AAAAPwEIgL4AAAA/AAAAvwEIgD4AAAA/AAAAPwEIgD4AAAA/AAAAvwEIgL4AAAA/AAAAPwEIgD4AAAC/AAAAvwEIgD4AAAA/AAAAvwEIgD4AAAC/AAAAPwEIgD4AAAA/AAAAPwEIgD4AAAC/AAAAP/7vf74AAAA/AAAAPwEIgD4AAAA/AAAAP/7vf74AAAC/AAAAvwEIgD4AAAA/AAAAv/7vf74AAAC/AAAAvwEIgD4AAAC/AAAAv/7vf74AAAA/AAAAPwEIgL4AAAC/AAAAvwEIgL4AAAA/AAAAPwEIgL4AAAA/AAAAvwEIgL4AAAC///////9//////////3//////////f/////////9/////f/9//3////9//3//f////3//f/9/////f/9//3////9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+/////f////7////9/////v////3////+/////f////78AAP9/////vwAA/3////+/AAD/f////78AAP9/////v/9/AAD///+//38AAP///7//fwAA////v/9/AAD///+/")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_4s73g")
+
+[node name="014Cube_hori" type="MeshInstance3D" unique_id=2092178929]
+mesh = SubResource("ArrayMesh_0g850")
+surface_material_override/0 = ExtResource("1_e61wt")

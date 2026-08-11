@@ -1,0 +1,104 @@
+[gd_scene format=3 uid="uid://bxt5v0qymikr2"]
+
+[ext_resource type="PackedScene" uid="uid://cd7baahhhtsod" path="res://assets_3d/tiles/000_cube_0.tscn" id="1_o7uec"]
+[ext_resource type="PackedScene" uid="uid://cnjmble8ai2lo" path="res://assets_3d/tiles/001_cube_upleft.tscn" id="2_iwc4x"]
+[ext_resource type="PackedScene" uid="uid://dfsdulfi87220" path="res://assets_3d/tiles/002_cube_upmid.tscn" id="3_suffc"]
+[ext_resource type="PackedScene" uid="uid://blh7n0n6r1qtx" path="res://assets_3d/tiles/003_cube_upright.tscn" id="4_f6tao"]
+[ext_resource type="PackedScene" uid="uid://d4l4xog3wp1lv" path="res://assets_3d/tiles/004_cube_midleft.tscn" id="5_a17eg"]
+[ext_resource type="PackedScene" uid="uid://6dnx50nipars" path="res://assets_3d/tiles/005_cube_midmid.tscn" id="6_kbqoj"]
+[ext_resource type="PackedScene" uid="uid://b2c5xaxbsyv3i" path="res://assets_3d/tiles/006_cube_midright.tscn" id="7_g46oy"]
+[ext_resource type="PackedScene" uid="uid://cjrwtiey56ekw" path="res://assets_3d/tiles/007_cube_botleft.tscn" id="8_rjdyr"]
+[ext_resource type="PackedScene" uid="uid://bjxr8bm28sv8a" path="res://assets_3d/tiles/008_cube_botmid.tscn" id="9_urw76"]
+[ext_resource type="PackedScene" uid="uid://d2ymull4dyvk3" path="res://assets_3d/tiles/009_cube_botright.tscn" id="10_wpkvc"]
+[ext_resource type="PackedScene" uid="uid://bjtg3s2tearj4" path="res://assets_3d/tiles/010_cube_uppro.tscn" id="11_u5i75"]
+[ext_resource type="PackedScene" uid="uid://cq5lds1t376eu" path="res://assets_3d/tiles/011_cube_leftpro.tscn" id="12_veakx"]
+[ext_resource type="PackedScene" uid="uid://3mjg41ileh33" path="res://assets_3d/tiles/012_cube_rightpro.tscn" id="13_hem3q"]
+[ext_resource type="PackedScene" uid="uid://c6lrpxjwolais" path="res://assets_3d/tiles/013_cube_downpro.tscn" id="14_7bkhp"]
+[ext_resource type="PackedScene" uid="uid://d8ps2wmpf2yf" path="res://assets_3d/tiles/014_cube_hori.tscn" id="15_5qdpk"]
+[ext_resource type="PackedScene" uid="uid://dhtgfwmr3oaid" path="res://assets_3d/tiles/015_cube_vert.tscn" id="16_rp25y"]
+[ext_resource type="PackedScene" uid="uid://dcu0xbhex6ebu" path="res://assets_3d/tiles/016_cube_4_corner.tscn" id="17_d2ck3"]
+[ext_resource type="PackedScene" uid="uid://uhvbv3bul4q8" path="res://assets_3d/tiles/017_cube_3_corner.tscn" id="18_d42u8"]
+[ext_resource type="PackedScene" uid="uid://csyebhj56s35e" path="res://assets_3d/tiles/018_cube_2_corner_straight.tscn" id="19_gfb1b"]
+[ext_resource type="PackedScene" uid="uid://bcq5pymciu5f6" path="res://assets_3d/tiles/019_cube_2_cornerdiagonal.tscn" id="20_mweqs"]
+[ext_resource type="PackedScene" uid="uid://ckk4fx3c0pnmo" path="res://assets_3d/tiles/020_cube_1_corner.tscn" id="21_m3w8i"]
+[ext_resource type="PackedScene" uid="uid://h2y7a0mmsf4w" path="res://assets_3d/tiles/021_cube_placeholder_1.tscn" id="22_1f4gh"]
+[ext_resource type="PackedScene" uid="uid://dt5bkicrk8ca7" path="res://assets_3d/tiles/022_cube_placeholder_2.tscn" id="23_wcd8m"]
+[ext_resource type="PackedScene" uid="uid://0d7wyhbkp8jg" path="res://assets_3d/tiles/023_cube_placeholder_3.tscn" id="24_u2sub"]
+[ext_resource type="PackedScene" uid="uid://b1e7tyn0mgrgb" path="res://assets_3d/tiles/024_cube_placeholder_4.tscn" id="25_rwvfh"]
+
+[node name="gridmap_base" type="Node3D" unique_id=1848252737]
+
+[node name="000Cube_0" parent="." unique_id=699425614 instance=ExtResource("1_o7uec")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 0, 0)
+
+[node name="001Cube_upleft" parent="." unique_id=371118056 instance=ExtResource("2_iwc4x")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.25, 0, 0)
+
+[node name="002Cube_upmid" parent="." unique_id=644400249 instance=ExtResource("3_suffc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.75, 0, 0)
+
+[node name="003Cube_upright" parent="." unique_id=281258005 instance=ExtResource("4_f6tao")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.25, 0, 0)
+
+[node name="004Cube_midleft" parent="." unique_id=628311893 instance=ExtResource("5_a17eg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.75, 0, 0)
+
+[node name="005Cube_midmid" parent="." unique_id=1803971114 instance=ExtResource("6_kbqoj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.25, 0, 0)
+
+[node name="006Cube_midright" parent="." unique_id=2112767233 instance=ExtResource("7_g46oy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.75, 0, 0)
+
+[node name="007Cube_botleft" parent="." unique_id=936007072 instance=ExtResource("8_rjdyr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.25, 0, 0)
+
+[node name="008Cube_botmid" parent="." unique_id=2030573928 instance=ExtResource("9_urw76")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.75, 0, 0)
+
+[node name="009Cube_botright" parent="." unique_id=25021198 instance=ExtResource("10_wpkvc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.25, 0, 0)
+
+[node name="010Cube_uppro" parent="." unique_id=1495740547 instance=ExtResource("11_u5i75")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.75, 0, 0)
+
+[node name="011Cube_leftpro" parent="." unique_id=1817958188 instance=ExtResource("12_veakx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.75, 0, 0)
+
+[node name="012Cube_rightpro" parent="." unique_id=203459119 instance=ExtResource("13_hem3q")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.75, 0, 0)
+
+[node name="013Cube_downpro" parent="." unique_id=1260769938 instance=ExtResource("14_7bkhp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.75, 0, 0)
+
+[node name="014Cube_hori" parent="." unique_id=2092178929 instance=ExtResource("15_5qdpk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.75, 0, 0)
+
+[node name="015Cube_vert" parent="." unique_id=1166646846 instance=ExtResource("16_rp25y")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.75, 0, 0)
+
+[node name="016Cube4corner" parent="." unique_id=324309813 instance=ExtResource("17_d2ck3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.75, 0, 0)
+
+[node name="017Cube3corner" parent="." unique_id=1422525102 instance=ExtResource("18_d42u8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29.75, 0, 0)
+
+[node name="018Cube2corner_straight" parent="." unique_id=1495407566 instance=ExtResource("19_gfb1b")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31.75, 0, 0)
+
+[node name="019Cube2cornerdiagonal" parent="." unique_id=1338285776 instance=ExtResource("20_mweqs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33.75, 0, 0)
+
+[node name="020Cube1corner" parent="." unique_id=863356802 instance=ExtResource("21_m3w8i")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35.75, 0, 0)
+
+[node name="021Cube_placeholder1" parent="." unique_id=701017891 instance=ExtResource("22_1f4gh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36.75, 0, 0)
+
+[node name="022Cube_placeholder2" parent="." unique_id=920859172 instance=ExtResource("23_wcd8m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 38.75, 0, 0)
+
+[node name="023Cube_placeholder3" parent="." unique_id=671491380 instance=ExtResource("24_u2sub")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40.75, 0, 0)
+
+[node name="024Cube_placeholder4" parent="." unique_id=1214766379 instance=ExtResource("25_rwvfh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 42.75, 0, 0)
