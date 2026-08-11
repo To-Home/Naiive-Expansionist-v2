@@ -432,6 +432,7 @@ func spawn_soldier(color : Color = color_pool.pick_random()):
 	
 	var pos = astar.get_point_position(all_pos.pick_random())
 	
+	#wrong wrong wrong... check for gridmap on each 4 corners, not the astar points
 	var has_up = false
 	var has_down = false
 	var has_left = false
