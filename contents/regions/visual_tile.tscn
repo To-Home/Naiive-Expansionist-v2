@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://ch5l3ov0v3d83"]
 
 [ext_resource type="Script" uid="uid://cmh2fgp11ibkw" path="res://contents/regions/visual_tile.gd" id="1_cpe30"]
+[ext_resource type="Script" uid="uid://nqe1ob0v0amx" path="res://utility/mouse_area3d.gd" id="2_pfltd"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_pf3nd"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -15,6 +16,7 @@ sky = SubResource("Sky_l83aa")
 glow_enabled = true
 
 [node name="visual_tile" type="Node3D" unique_id=847181560]
+visible = false
 script = ExtResource("1_cpe30")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=2061145800]
@@ -30,3 +32,13 @@ transform = Transform3D(1, 0, 0, 0, 0.544639, 0.8386706, 0, -0.8386706, 0.544639
 visible = false
 projection = 1
 size = 8.674
+
+[node name="Area3D" type="Area3D" parent="." unique_id=1324447231]
+collision_mask = 0
+monitoring = false
+monitorable = false
+script = ExtResource("2_pfltd")
+metadata/_custom_type_script = "uid://nqe1ob0v0amx"
+
+[connection signal="mouse_entered" from="Area3D" to="." method="_on_area_3d_mouse_entered"]
+[connection signal="mouse_exited" from="Area3D" to="." method="_on_area_3d_mouse_exited"]

@@ -365,11 +365,11 @@ extends Node3D
 
 
 func get_cell_size(grid: GridMap) -> int:
-	var local_pos1 = target_gridmap.map_to_local(Vector3(0,0,0))
-	var global_pos1 = target_gridmap.to_global(local_pos1)
+	var local_pos1 = grid.map_to_local(Vector3(0,0,0))
+	var global_pos1 = grid.to_global(local_pos1)
 	
-	var local_pos2 = target_gridmap.map_to_local(Vector3(1,0,0))
-	var global_pos2 = target_gridmap.to_global(local_pos2)
+	var local_pos2 = grid.map_to_local(Vector3(1,0,0))
+	var global_pos2 = grid.to_global(local_pos2)
 	
 	return global_pos2.x - global_pos1.x
 	
@@ -377,8 +377,19 @@ func get_cell_size(grid: GridMap) -> int:
 @onready var debug_command_line_edit: LineEdit = $CanvasLayer/HBoxContainer/DebugCommandLineEdit
 @onready var apm: Node3D = $AstarPathMaker
 
+
+func _input(event: InputEvent) -> void:
+	if event.is_action_pressed("ui_up"):
+		print("up")
+		if prev_command != null:
+			print("up2")
+			debug_command_line_edit.text = prev_command
+
+var prev_command : String
+
 func _on_submit_debug_command_pressed() -> void:
 	_execute_cheat(debug_command_line_edit.text)
+	prev_command = debug_command_line_edit.text
 	debug_command_line_edit.clear()
 	
 func _execute_cheat(code: String) -> void:
@@ -408,6 +419,75 @@ func get_target_node() -> Node:
 	# Point this at whatever "self" should mean in your cheats.
 	# Example: the player node, or the current scene root.
 	return get_tree().current_scene
-	
+
+var grid_pos_tween : Tween
+var camera_tween : Tween
+
+@onready var camera_3d_2: Camera3D = $Camera3D2
+@onready var world_environment: WorldEnvironment = $WorldEnvironment
+
+var camera_pos = Vector3(0,24,8.3)
+var camera_rot = Vector3(-65,0,0)
+var camera_size = 27
+
+@onready var color_rect: ColorRect = $CanvasLayer/ColorRect
+
 func _ready() -> void:
+	#target_gridmap.position.y = 50
+	#grid_pos_tween = get_tree().create_tween()
+	#grid_pos_tween.tween_property(target_gridmap, "position", Vector3(0,0,0), 1).set_trans(Tween.TRANS_ELASTIC)
+	##await get_tree().create_timer(1.0).timeout
+	
+	
+	
 	apm.setup_points()
+	
+	#camera_3d_2.size = 20
+	#camera_tween = get_tree().create_tween()
+	#camera_tween.tween_property(camera_3d_2, "size", 27, 3)
+	#var t1 : Tween
+	#t1 = get_tree().create_tween()
+	#t1.tween_property(world_environment.environment, "background_energy_multiplier", 1.2, 3).set_trans(Tween.TRANS_QUINT).from(0)
+	#
+	#var t2 : Tween
+	#t2 = get_tree().create_tween()
+	#t2.tween_property(world_environment.environment, "adjustment_contrast", 1.1, 3).set_trans(Tween.TRANS_QUINT).from(2)
+	#
+	#var t3 : Tween
+	#t3 = get_tree().create_tween()
+	#t3.tween_property(world_environment.environment, "adjustment_brightness", 1.3, 2).set_trans(Tween.TRANS_QUINT).from(0.1)
+	#
+	#var t4 : Tween
+	#t4 = get_tree().create_tween()
+	#t4.tween_property(world_environment.environment, "adjustment_saturation", 1.1, 2).set_trans(Tween.TRANS_QUINT).from(0.1)
+	#
+	#
+	#var t5 : Tween
+	#t5 = get_tree().create_tween()
+	#t5.tween_property(color_rect.material, "shader_parameter/grain_amount", 0.05, 2).set_trans(Tween.TRANS_QUINT).from(0)
+	#
+	##await get_tree().create_timer(1).timeout
+	#
+	#camera_3d_2.position = Vector3(0,3,8.3)
+	#camera_3d_2.rotation_degrees = Vector3(-20,0,0)
+	#camera_3d_2.size = 10
+	#
+	#var ct1 : Tween
+	#ct1 = get_tree().create_tween()
+	#ct1.tween_property(camera_3d_2, "position", camera_pos, 4).set_trans(Tween.TRANS_ELASTIC)#.from(0.1)
+	#var ct2 : Tween
+	#ct2 = get_tree().create_tween()
+	#ct2.tween_property(camera_3d_2, "rotation_degrees", camera_rot, 4).set_trans(Tween.TRANS_QUINT)#.from(0.1)
+	#var ct3 : Tween
+	#ct3 = get_tree().create_tween()
+	#ct3.tween_property(camera_3d_2, "size", camera_size, 4).set_trans(Tween.TRANS_QUINT)#.from(0.1)
+	#
+#
+	#
+	#await get_tree().create_timer(4).timeout
+	
+	camera_3d_2.position = camera_pos
+	camera_3d_2.rotation_degrees = camera_rot
+	camera_3d_2.size = camera_size
+	
+	camera_3d_2.set_base_rotation()

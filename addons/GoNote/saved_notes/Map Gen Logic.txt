@@ -16,3 +16,10 @@
 
 6. if ever the map gets edited while in game, first the dictionary and the astar file in the main map script should get updated, and then the visual regions will get updated.
 6.1. obviously, the resource files (map resource, region resource) will not get updated in the run time. only the overarching map manager node and the visual region nodes.
+
+//
+
+dont really need a gridmap in game.
+gridmap may be better off using only for map making, and in game, just spawn tile by tile, as we are doing for the regions.
+
+tiles in tile data are positioned at the center. thus the distance from a tile to a tiles edge would be cell_size/2

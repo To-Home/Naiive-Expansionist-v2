@@ -1,0 +1,11 @@
+WHEN RESTRUCTURING;
+
+keep a 'data manager' node/script that keeps track of all player, map, soldier, etc data at once. kind of like what astar path maker is currently doing.
+maybe a visual manager script to handle visual related code, that could be detached later.
+
+
+VISUAL NODES MUST HAVE
+an is_selected:bool function if it is selectable.
+
+
+TRAILS

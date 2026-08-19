@@ -1,0 +1,14 @@
+[remap]
+
+importer="glsl"
+type="RDShaderFile"
+uid="uid://du66wv8ojlsrf"
+path="res://.godot/imported/stencil_copy.glsl-0ca97fb5489c7970940dfc0cfdb4d5aa.res"
+
+[deps]
+
+source_file="res://shader/stencil_copy.glsl"
+dest_files=["res://.godot/imported/stencil_copy.glsl-0ca97fb5489c7970940dfc0cfdb4d5aa.res"]
+
+[params]
+

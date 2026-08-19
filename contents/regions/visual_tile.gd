@@ -9,17 +9,18 @@ class_name visual_tile
 #to be written by map manager, to connect the visual tile with the dic key
 var my_entry : Vector3
 
-var uni_scale = 0.8
+var uni_scale = 0.75
+var uni_scale_y = 1.2
 
-func _input(event: InputEvent) -> void:
-	if event.is_action_pressed("l_click"):
-		if in_focus == true:
-			update_region_color(Color.INDIAN_RED)
-
-	if event.is_action_pressed("r_click"):
-		if in_focus == true:
-			update_region_color(Color.SKY_BLUE)
-			
+#func _input(event: InputEvent) -> void:
+	#if event.is_action_pressed("l_click"):
+		#if in_focus == true:
+			#update_region_color(Color.INDIAN_RED)
+#
+	#if event.is_action_pressed("r_click"):
+		#if in_focus == true:
+			#update_region_color(Color.SKY_BLUE)
+			#
 	#if event.is_action_pressed("ui_accept"):
 		#gen_region(sample_region_shape)
 	#if event.is_action_pressed("ui_left"):
@@ -37,19 +38,27 @@ var all_tiles : Array[MeshInstance3D]
 
 
 var in_focus = false
+#
+#func mouse_entered_tile():
+	#for tile in all_tiles:
+		#var mat : StandardMaterial3D = tile.get_active_material(0)
+		#mat.stencil_mode = BaseMaterial3D.STENCIL_MODE_CUSTOM
+	#in_focus = true
+	#if Input.is_action_pressed("l_click"):
+		#update_region_color(Color.INDIAN_RED)
+	#if Input.is_action_pressed("r_click"):
+		#update_region_color(Color.SKY_BLUE)
+		#
+		#
+#func mouse_exited_tile():
+	#for tile in all_tiles:
+		#var mat : StandardMaterial3D = tile.get_active_material(0)
+		#mat.stencil_mode = BaseMaterial3D.STENCIL_MODE_DISABLED
+		#
+	#in_focus = false
 
-func mouse_entered_tile(target : MeshInstance3D):
-	var mat : StandardMaterial3D = target.get_active_material(0)
-	mat.stencil_mode = BaseMaterial3D.STENCIL_MODE_OUTLINE
-	in_focus = true
-	if Input.is_action_pressed("l_click"):
-		update_region_color(Color.INDIAN_RED)
-	if Input.is_action_pressed("r_click"):
-		update_region_color(Color.SKY_BLUE)
-func mouse_exited_tile(target : MeshInstance3D):
-	var mat : StandardMaterial3D = target.get_active_material(0)
-	mat.stencil_mode = BaseMaterial3D.STENCIL_MODE_DISABLED
-	in_focus = false
+@onready var area_3d: Area3D = $Area3D
+
 
 func gen_region(reference : PackedVector2Array):
 	for pos in reference:
@@ -59,27 +68,27 @@ func gen_region(reference : PackedVector2Array):
 		
 		all_tiles.append(new_tile)
 		
-		var new_area = Area3D.new()
-		new_tile.add_child(new_area)
+		
 		var new_collision = CollisionShape3D.new()
-		new_area.add_child(new_collision)
+		area_3d.add_child(new_collision)
 		var newbox = BoxShape3D.new()
 		newbox.size = Vector3(1,0.5,1)
 		new_collision.shape = newbox
 		
-		var m_enter_callable: Callable = mouse_entered_tile
-		m_enter_callable = m_enter_callable.bind(new_tile)
-		new_area.connect("mouse_entered", m_enter_callable)
-		
-		var m_exit_callable: Callable = mouse_exited_tile
-		m_exit_callable = m_exit_callable.bind(new_tile)
-		new_area.connect("mouse_exited", m_exit_callable)
+		#var m_enter_callable: Callable = mouse_entered_tile
+		##m_enter_callable = m_enter_callable.bind(new_tile)
+		#area_3d.connect("mouse_entered", m_enter_callable)
+		#
+		#var m_exit_callable: Callable = mouse_exited_tile
+		##m_exit_callable = m_exit_callable.bind(new_tile)
+		#area_3d.connect("mouse_exited", m_exit_callable)
 		
 		
 		new_tile.position.x = pos.x
 		new_tile.position.z = pos.y
+		new_collision.global_position = new_tile.global_position
 		
-		new_tile.scale = Vector3(uni_scale,uni_scale,uni_scale)
+		new_tile.scale = Vector3(uni_scale,uni_scale_y,uni_scale)
 		
 		#var tile_size : float = 1 * new_tile.scale.x
 		
@@ -103,7 +112,7 @@ func gen_region(reference : PackedVector2Array):
 				var f : float = float(x)
 				new_connection_tile.position.x = pos.x + (f/dividers)
 				new_connection_tile.position.z = pos.y
-				new_connection_tile.scale = Vector3(uni_scale,uni_scale,uni_scale)
+				new_connection_tile.scale = Vector3(uni_scale,uni_scale_y,uni_scale)
 
 				new_connection_tile.set_surface_override_material(0, new_mat)
 		
@@ -118,14 +127,30 @@ func gen_region(reference : PackedVector2Array):
 				var f : float = float(x)
 				new_connection_tile.position.x = pos.x
 				new_connection_tile.position.z = pos.y + (f/dividers)
-				new_connection_tile.scale = Vector3(uni_scale,uni_scale,uni_scale)
+				new_connection_tile.scale = Vector3(uni_scale,uni_scale_y,uni_scale)
 
 				new_connection_tile.set_surface_override_material(0, new_mat)
+		
+		if reference.has(Vector2(pos.x, pos.y + 1)) and reference.has(Vector2(pos.x+1, pos.y + 1)) and reference.has(Vector2(pos.x+1, pos.y)):
+
+
+			var new_connection_tile : MeshInstance3D = preload("res://assets_3d/tiles/000_cube_0.tscn").instantiate()
+			self.add_child(new_connection_tile)
 			
+			all_tiles.append(new_connection_tile)
+			new_connection_tile.position.x = pos.x + 0.5
+			new_connection_tile.position.z = pos.y + 0.5
+			new_connection_tile.scale = Vector3(uni_scale,uni_scale_y,uni_scale)
+
+			new_connection_tile.set_surface_override_material(0, new_mat)
 			
+		
+		
 	
 	beautify_region(reference)
-	
+
+
+
 func beautify_region(reference : PackedVector2Array):
 	print("1")
 	var min_x = INF
@@ -272,7 +297,7 @@ func spawn_smoothing_tiles(pos: Vector2, link: String, rotation_deg : int):
 	new_connection_tile.position.z = pos.y
 	new_connection_tile.rotation_degrees.y = rotation_deg
 	
-	new_connection_tile.scale = Vector3(uni_scale,uni_scale,uni_scale)
+	new_connection_tile.scale = Vector3(uni_scale,uni_scale_y,uni_scale)
 
 	
 	var mat : StandardMaterial3D = all_tiles[0].get_surface_override_material(0).duplicate(true)
@@ -280,8 +305,56 @@ func spawn_smoothing_tiles(pos: Vector2, link: String, rotation_deg : int):
 	new_connection_tile.set_surface_override_material(0, mat)
 	
 
+var my_color : Color
 
 func update_region_color(new_color : Color):
+	if my_color != new_color:
+		my_color = new_color
+		self.rotation_degrees.z = -180
+		scale_tween = get_tree().create_tween()
+		scale_tween.tween_property(self, "rotation_degrees", Vector3(0,0,0), 0.2).set_trans(Tween.TRANS_CIRC)
+		
+		await get_tree().create_timer(0.1).timeout
+		
+		for tile in all_tiles:
+			var true_color : Color = new_color
+			true_color.s *= 0.8
+			true_color = true_color.darkened(0.3)
+			
+			var mat : StandardMaterial3D = tile.get_surface_override_material(0)
+			mat.albedo_color = true_color
+	
+func _on_area_3d_mouse_entered() -> void:
 	for tile in all_tiles:
-		var mat : StandardMaterial3D = tile.get_surface_override_material(0)
-		mat.albedo_color = new_color
+		var mat : StandardMaterial3D = tile.get_active_material(0)
+		mat.stencil_mode = BaseMaterial3D.STENCIL_MODE_CUSTOM
+		mat.stencil_reference = 1
+		mat.stencil_compare = BaseMaterial3D.STENCIL_COMPARE_EQUAL
+		
+	in_focus = true
+	#if Input.is_action_pressed("l_click"):
+		#update_region_color(Color.INDIAN_RED)
+	#if Input.is_action_pressed("r_click"):
+		#update_region_color(Color.SKY_BLUE)
+
+
+func _on_area_3d_mouse_exited() -> void:
+	for tile in all_tiles:
+		var mat : StandardMaterial3D = tile.get_active_material(0)
+		mat.stencil_mode = BaseMaterial3D.STENCIL_MODE_DISABLED
+		
+		
+	
+	in_focus = false
+
+var scale_tween : Tween
+var rot_tween : Tween
+
+func spawn_animation():
+	self.scale = Vector3(0.01,0.01,0.01)
+	visible = true
+	scale_tween = get_tree().create_tween()
+	scale_tween.tween_property(self, "scale", Vector3(1,1,1), 0.3).set_trans(Tween.TRANS_ELASTIC)
+	self.rotation_degrees.z = -90
+	scale_tween = get_tree().create_tween()
+	scale_tween.tween_property(self, "rotation_degrees", Vector3(0,0,0), 0.8).set_trans(Tween.TRANS_CIRC)
