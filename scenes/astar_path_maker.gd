@@ -355,7 +355,7 @@ func gen_map_dic_1():
 			tile_data[global_pos] = {
 				"coordinates": connected_tiles,
 				"type": target_gridmap.get_cell_item(pos),
-				"owner": 0,
+				"owner": -1,
 				"color": Color(randf_range(0,1),randf_range(0,1),randf_range(0,1), 1) #DEBUG PURPOSE
 			}
 	
@@ -539,6 +539,8 @@ func spawn_soldier(player_id : int = 0):
 	new_soldier.connect("on_soldier_clicked", soldier_selected)
 	new_soldier.connect("on_move_requested", move_soldier_to)
 	new_soldier.connect("move_complete", soldier_moved)
+	#new_soldier.arrow_mouse_entered.connect(darken_world)
+	#new_soldier.arrow_mouse_exited.connect(lighten_world)
 	
 	#if has_up == false:
 		#new_soldier.global_position.z += modifier
@@ -595,7 +597,7 @@ func get_soldier_possible_move_dir(soldier_id: int, move_distance: int = 1) -> A
 			#if a point exists and is connected in that direction,
 			#repeating for however many tiles it will move for
 			for x in move_distance:
-				if check_if_point_exist_and_connected(ref_id, dir) == true:
+				if check_if_point_exist_and_connected(ref_id, dir) == true and check_if_point_unoccupied(ref_id, dir) == true:
 					ref_id = astar.get_closest_point(astar.get_point_position(ref_id) + dir)
 				else:
 					can_connect = false
@@ -615,6 +617,7 @@ func soldier_selected(soldier : base_visual_soldier, length = 2):
 	#selected node
 	#current_selection = soldier
 	#setup visuals
+	
 	soldier.is_selected = true
 	add_selection(soldier)
 	#for s in all_soldiers:
@@ -636,17 +639,29 @@ func soldier_selected(soldier : base_visual_soldier, length = 2):
 				
 				
 func check_if_point_exist_and_connected(from_id: int, to_direction: Vector3) -> bool:
-	var is_connected = false
+	var point_is_connected = false
 	
 	var starting_pos = astar.get_point_position(from_id)
 	var detected_point = astar.get_closest_point(starting_pos + to_direction)
 	if astar.get_point_position(detected_point) == (starting_pos + to_direction):
 		if astar.are_points_connected(from_id, detected_point) == true:
-			is_connected = true
+			point_is_connected = true
 	
-	return is_connected
-			
-			
+	return point_is_connected
+
+func check_if_point_unoccupied(from_id: int, to_direction: Vector3) -> bool:
+	var point_unoccupied = true
+	
+	var starting_pos = astar.get_point_position(from_id)
+	var detected_point = astar.get_closest_point(starting_pos + to_direction)
+	if astar.get_point_position(detected_point) == (starting_pos + to_direction):
+		for x in soldier_data:
+			if soldier_data[x]["position_id"] == detected_point:
+				point_unoccupied = false
+	
+	return point_unoccupied
+
+
 func move_soldier_to(direction: Vector3,length: int,soldier: base_visual_soldier):
 	var data: Dictionary = soldier_data[soldier.soldier_id]
 	var starting_id = data["position_id"]
@@ -696,6 +711,7 @@ func on_soldier_move(soldier : base_visual_soldier, path : Array[Vector2], enter
 					if soldier_data[s_id]["owner_id"] != data["owner_id"]:
 						for s in all_soldiers:
 							if s.soldier_id == s_id:
+								s.reset_trail(Vector3(point.x, 1, point.y))
 								queued_reset_trails.append(s)
 					elif point == entered_point:
 						met_ally = true
@@ -859,14 +875,18 @@ func soldier_moved(soldier : base_visual_soldier):
 		soldier_data[s.soldier_id]["trail"].clear()
 	
 	for tile in queued_tiles:
-		tile.update_region_color(player_data[data["owner_id"]]["color"])
-		tile_data[tile.my_entry]["owner"] = data["owner_id"]
-		tile_data[tile.my_entry]["color"] = player_data[data["owner_id"]]["color"]
-		await get_tree().create_timer(0.05).timeout
+		if tile_data[tile.my_entry]["owner"] != data["owner_id"]:
+			tile.update_region_color(player_data[data["owner_id"]]["color"])
+			tile_data[tile.my_entry]["owner"] = data["owner_id"]
+			tile_data[tile.my_entry]["color"] = player_data[data["owner_id"]]["color"]
+			
+			await get_tree().create_timer(0.05).timeout
 	
 	
 	queued_tiles.clear()
 	queued_reset_trails.clear()
+	
+	remove_selection(soldier)
 	
 
 
@@ -912,6 +932,9 @@ var max_selection : int = 2
 var current_selection : Array[Node]
 
 func add_selection(target : Node):
+	if current_selection.is_empty() == true:
+		darken_world()
+		
 	if max_selection > current_selection.size():
 		current_selection.append(target)
 	else:
@@ -920,20 +943,47 @@ func add_selection(target : Node):
 		
 	if target.get("is_selected") != null:
 		target.is_selected = true
-			
+
+func remove_selection(target : Node):
+	if target.get("is_selected") != null:
+		target.is_selected = false
+	current_selection.erase(target)
+	
+	if current_selection.is_empty() == true:
+		lighten_world()
+		
 func remove_last_selection():
 	if current_selection.size() > 0:
 		var target : Node = current_selection[current_selection.size()-1]
 		if target.get("is_selected") != null:
 			target.is_selected = false
 		current_selection.erase(target)
-
+	if current_selection.is_empty() == true:
+		lighten_world()
+		
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("r_click"):
 		print("dhidh")
 		remove_last_selection()
 
-#what i want to do
-#easy attachable selection area3d component
-#for what?
-#keeping track of 
+
+@onready var world_environment: WorldEnvironment = $"../WorldEnvironment"
+@onready var omni_light_3d: OmniLight3D = $"../OmniLight3D"
+@onready var omni_light_3d_2: OmniLight3D = $"../OmniLight3D2"
+
+func darken_world():
+	print("sssssss")
+	var t = create_tween()
+	t.tween_property(world_environment.environment, "adjustment_contrast", 1.10, 0.1)
+	
+	var t2 = create_tween()
+	t2.tween_property(omni_light_3d, "light_energy", 0.5, 0.2)
+	
+func lighten_world():
+	print("sssssss")
+	var t = create_tween()
+	t.tween_property(world_environment.environment, "adjustment_contrast", 1.08, 0.1)
+	
+	var t2 = create_tween()
+	t2.tween_property(omni_light_3d, "light_energy", 1, 0.1)
+	

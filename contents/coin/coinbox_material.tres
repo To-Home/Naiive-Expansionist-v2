@@ -1,0 +1,15 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://bqf7eyml7rjys"]
+
+[ext_resource type="Texture2D" uid="uid://wvffotuj77br" path="res://assets_3d/normals/7851-normal.jpg" id="1_ij5eq"]
+
+[resource]
+albedo_color = Color(0.15297061, 0.0127387475, 0, 1)
+metallic_specular = 0.34
+normal_enabled = true
+normal_texture = ExtResource("1_ij5eq")
+bent_normal_texture = ExtResource("1_ij5eq")
+uv1_scale = Vector3(0.44, 0.44, 0.44)
+uv1_triplanar_sharpness = 0.5358869
+stencil_mode = 3
+stencil_flags = 2
+stencil_reference = 10

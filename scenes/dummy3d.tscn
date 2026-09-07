@@ -11,6 +11,8 @@
 [ext_resource type="PackedScene" uid="uid://yuljlmutyvj6" path="res://scenes/camera_3d.tscn" id="7_l7p6t"]
 [ext_resource type="Script" uid="uid://c7ganbqkgn1xo" path="res://scenes/player_manager.gd" id="9_tkooj"]
 [ext_resource type="Shader" uid="uid://byawit3jwgl60" path="res://shader/grain_post_effect.gdshader" id="10_2gflh"]
+[ext_resource type="PackedScene" uid="uid://c773bvvnifihv" path="res://contents/cards/base_visual_card.tscn" id="13_0fmd5"]
+[ext_resource type="PackedScene" uid="uid://bhc7vi4jnvet4" path="res://contents/coin/visual_coinbox.tscn" id="13_dqn13"]
 
 [sub_resource type="Environment" id="Environment_u0ero"]
 background_mode = 1
@@ -40,6 +42,12 @@ detail_enabled = true
 detail_blend_mode = 3
 stencil_flags = 2
 stencil_reference = 10
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_tnmbr"]
+rough = true
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_dqn13"]
+size = Vector3(100, 1, 100)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_i2kt5"]
 shader = ExtResource("3_u7dua")
@@ -103,6 +111,7 @@ needs_motion_vectors = false
 needs_normal_roughness = false
 script = ExtResource("3_cbwmy")
 outline_color = Color(0, 0, 0, 1)
+thickness = 3
 stencil_value = 10
 stencil_mask = 255
 metadata/_custom_type_script = "uid://b02wsbop42742"
@@ -131,8 +140,7 @@ environment = SubResource("Environment_u0ero")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=54563096]
 transform = Transform3D(-0.509294, -0.55860066, 0.654664, -0.49409208, 0.81263864, 0.309017, -0.7046224, -0.16608381, -0.6898721, 5, 4, -12)
-visible = false
-light_color = Color(0.94666475, 0.9146774, 0.8842617, 1)
+light_color = Color(1, 0.827451, 0.7137255, 1)
 light_specular = 0.0
 shadow_enabled = true
 shadow_bias = 0.0
@@ -154,6 +162,13 @@ metadata/_editor_floor_ = Vector3(0, 1, 0)
 material_overlay = ExtResource("4_nerac")
 mesh = SubResource("PlaneMesh_i2kt5")
 surface_material_override/0 = SubResource("StandardMaterial3D_4lstu")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="MeshInstance3D" unique_id=1861053404]
+physics_material_override = SubResource("PhysicsMaterial_tnmbr")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MeshInstance3D/StaticBody3D" unique_id=775313824]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.3, 0)
+shape = SubResource("BoxShape3D_dqn13")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1537366437]
 
@@ -178,11 +193,13 @@ grow_vertical = 0
 [node name="DebugCommandLineEdit" type="LineEdit" parent="CanvasLayer/HBoxContainer" unique_id=253838315]
 custom_minimum_size = Vector2(1000, 0)
 layout_mode = 2
+mouse_filter = 1
 placeholder_text = "type function here..."
 
 [node name="SubmitDebugCommand" type="Button" parent="CanvasLayer/HBoxContainer" unique_id=1153862882]
 custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
+mouse_filter = 1
 text = "[submit]"
 
 [node name="PrintBar" type="RichTextLabel" parent="CanvasLayer" unique_id=628361399]
@@ -193,6 +210,7 @@ anchor_bottom = 0.95
 offset_top = -34.0
 offset_right = 1000.0
 grow_vertical = 0
+mouse_filter = 2
 bbcode_enabled = true
 
 [node name="AstarPathMaker" type="Node3D" parent="." unique_id=955970199 node_paths=PackedStringArray("target_gridmap")]
@@ -205,10 +223,10 @@ target_gridmap = NodePath("../GridMap")
 [node name="Polygons" type="Node3D" parent="." unique_id=776095245]
 
 [node name="Camera3D2" parent="." unique_id=193632776 instance=ExtResource("7_l7p6t")]
-transform = Transform3D(1, 0, 0, 0, 0.4226182, 0.90630776, 0, -0.90630776, 0.4226182, 0, 24, 8.3)
+transform = Transform3D(1, 0, 0, 0, 0.42261824, 0.9063078, 0, -0.9063078, 0.42261824, 1, 24, 8.3)
 compositor = SubResource("Compositor_xb5ib")
 projection = 1
-size = 27.0
+size = 30.0
 far = 100.0
 
 [node name="PlayerManager" type="Node" parent="." unique_id=1817384691]
@@ -222,6 +240,7 @@ mesh = SubResource("PlaneMesh_mlenk")
 
 [node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=1533562706]
 transform = Transform3D(0.8660254, 0.5, 0, -0.4330127, 0.75, 0.5, 0.25, -0.4330127, 0.8660254, 21, 6, -16)
+visible = false
 light_color = Color(1, 0.82710546, 0.71267366, 1)
 light_specular = 0.0
 shadow_enabled = true
@@ -230,11 +249,24 @@ omni_attenuation = 0.0
 
 [node name="OmniLight3D2" type="OmniLight3D" parent="." unique_id=909649753]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.313469, 8.1567335, -13.905445)
+visible = false
 light_color = Color(0.7848103, 0.73856515, 0.55949455, 1)
 light_energy = 0.2
 light_specular = 0.0
 shadow_enabled = true
 omni_range = 50.0
 omni_attenuation = 0.0
+
+[node name="visual_coinbox2" parent="." unique_id=44096797 instance=ExtResource("13_dqn13")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.6, 2.1000001, 6.5)
+
+[node name="visual_coinbox" parent="." unique_id=2119487620 instance=ExtResource("13_dqn13")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.6, 2.2, 6.5)
+
+[node name="BaseVisualCard2" parent="." unique_id=896777971 instance=ExtResource("13_0fmd5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21, 0.40000153, -15.599998)
+
+[node name="BaseVisualCard" parent="." unique_id=258445448 instance=ExtResource("13_0fmd5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.5, 0.2, 4.200001)
 
 [connection signal="pressed" from="CanvasLayer/HBoxContainer/SubmitDebugCommand" to="." method="_on_submit_debug_command_pressed"]

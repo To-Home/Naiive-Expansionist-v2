@@ -486,8 +486,8 @@ func _ready() -> void:
 	#
 	#await get_tree().create_timer(4).timeout
 	
-	camera_3d_2.position = camera_pos
-	camera_3d_2.rotation_degrees = camera_rot
-	camera_3d_2.size = camera_size
-	
+	#camera_3d_2.position = camera_pos
+	#camera_3d_2.rotation_degrees = camera_rot
+	#camera_3d_2.size = camera_size
+	#
 	camera_3d_2.set_base_rotation()
