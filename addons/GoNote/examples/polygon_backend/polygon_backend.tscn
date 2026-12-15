@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://pavpp15joq6x"]
+
+[ext_resource type="Script" uid="uid://diggn8u3q3opw" path="res://examples/polygon_backend/polygon_backend.gd" id="1"]
+
+[node name="PolygonBackend" type="Node3D" unique_id=1664899917]
+script = ExtResource("1")
+
+[node name="!Enter Play Mode to See!" type="Node" parent="." unique_id=2008771552]

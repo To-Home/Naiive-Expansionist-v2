@@ -1,3 +1,71 @@
 [gd_scene format=3 uid="uid://c773bvvnifihv"]
 
+[ext_resource type="PackedScene" uid="uid://dsopfsvb5yg7l" path="res://assets_3d/cards/card_top.tscn" id="1_5kaeo"]
+[ext_resource type="Script" uid="uid://chdrf2i4kjih1" path="res://contents/cards/base_visual_card.gd" id="1_a0r08"]
+[ext_resource type="PackedScene" uid="uid://fwulgtpal4t0" path="res://assets_3d/cards/card_bot.tscn" id="2_7754l"]
+[ext_resource type="Texture2D" uid="uid://mn6tn50g1pmo" path="res://temp/pix.png" id="4_a0r08"]
+[ext_resource type="FontFile" uid="uid://erdgllynwqkw" path="res://examples_dd3d/Roboto-Bold.ttf" id="5_pw0mb"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5kaeo"]
+albedo_color = Color(0.77, 0.053899992, 0.053899992, 1)
+stencil_mode = 3
+stencil_flags = 2
+stencil_reference = 10
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_a0r08"]
+stencil_mode = 3
+stencil_flags = 2
+stencil_reference = 10
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qeb8j"]
+transparency = 2
+alpha_scissor_threshold = 0.3
+alpha_antialiasing_mode = 0
+blend_mode = 3
+albedo_texture = ExtResource("4_a0r08")
+
+[sub_resource type="QuadMesh" id="QuadMesh_mlenk"]
+material = SubResource("StandardMaterial3D_qeb8j")
+size = Vector2(1.8, 1.8)
+orientation = 1
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_i2kt5"]
+size = Vector3(2, 0.2, 3.2)
+
 [node name="BaseVisualCard" type="Node3D" unique_id=896777971]
+script = ExtResource("1_a0r08")
+
+[node name="Mesh" type="Node3D" parent="." unique_id=2042501161]
+transform = Transform3D(1.5, 0, 0, 0, 3, 0, 0, 0, 1.5, 0, 0, 0)
+
+[node name="Cube" parent="Mesh" unique_id=1799134868 instance=ExtResource("1_5kaeo")]
+surface_material_override/0 = SubResource("StandardMaterial3D_5kaeo")
+
+[node name="Cube_002" parent="Mesh" unique_id=1841971071 instance=ExtResource("2_7754l")]
+surface_material_override/0 = SubResource("StandardMaterial3D_a0r08")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Mesh" unique_id=2092833722]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06666668, -0.40000018)
+mesh = SubResource("QuadMesh_mlenk")
+
+[node name="Area3D" type="Area3D" parent="Mesh" unique_id=34944213]
+monitoring = false
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Mesh/Area3D" unique_id=766713660]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.934108e-08, -1.9868216e-08, -7.947286e-08)
+shape = SubResource("BoxShape3D_i2kt5")
+
+[node name="Label3D" type="Label3D" parent="Mesh" unique_id=2115473873]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0.06666668, 1.2666667)
+modulate = Color(0, 0, 0, 1)
+text = "Circle"
+font = ExtResource("5_pw0mb")
+font_size = 112
+outline_size = 0
+
+[node name="OmniLight3D" type="OmniLight3D" parent="Mesh" unique_id=1732704576]
+transform = Transform3D(0.6666667, 0, 0, 0, 0.33333334, 0, 0, 0, 0.6666667, 0, 0.36666667, 0)
+visible = false
+light_energy = 0.2
+omni_range = 4.0

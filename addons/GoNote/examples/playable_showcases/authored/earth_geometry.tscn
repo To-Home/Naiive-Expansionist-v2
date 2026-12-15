@@ -1,0 +1,1450 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://addons/mold/authoring/mold_primitive_3d.gd" id="1"]
+
+[ext_resource type="Script" path="res://addons/mold/authoring/mold_shape_resource.gd" id="2"]
+
+[ext_resource type="Script" path="res://addons/mold/authoring/mold_style_resource.gd" id="3"]
+
+[sub_resource type="Resource" id="Shape1"]
+script = ExtResource("2")
+kind = 140
+size_2d = Vector2(0, 0)
+size_3d = Vector3(0, 0, 0)
+radius = 3.38
+height = 0
+thickness = 0.008
+roundness = 0
+start_degrees = 0
+span_degrees = 360
+sides = 3
+detail = 3
+capped = true
+
+[sub_resource type="Resource" id="Style1"]
+script = ExtResource("3")
+mode = 1
+color = Color(0.20784314, 0.419607848, 0.541176498, 0.479999989)
+secondary_color = Color(1, 1, 1, 0)
+color_mode = 0
+gradient_space = 0
+gradient_direction = Vector3(0, 1, 0)
+
+[sub_resource type="Resource" id="Shape2"]
+script = ExtResource("2")
+kind = 140
+size_2d = Vector2(0, 0)
+size_3d = Vector3(0, 0, 0)
+radius = 3.57
+height = 0
+thickness = 0.008
+roundness = 0
+start_degrees = 0
+span_degrees = 360
+sides = 3
+detail = 3
+capped = true
+
+[sub_resource type="Resource" id="Style2"]
+script = ExtResource("3")
+mode = 1
+color = Color(0.20784314, 0.419607848, 0.541176498, 0.379999995)
+secondary_color = Color(1, 1, 1, 0)
+color_mode = 0
+gradient_space = 0
+gradient_direction = Vector3(0, 1, 0)
+
+[sub_resource type="Resource" id="Shape3"]
+script = ExtResource("2")
+kind = 140
+size_2d = Vector2(0, 0)
+size_3d = Vector3(0, 0, 0)
+radius = 3.76
+height = 0
+thickness = 0.008
+roundness = 0
+start_degrees = 0
+span_degrees = 360
+sides = 3
+detail = 3
+capped = true
+
+[sub_resource type="Resource" id="Style3"]
+script = ExtResource("3")
+mode = 1
+color = Color(0.20784314, 0.419607848, 0.541176498, 0.280000001)
+secondary_color = Color(1, 1, 1, 0)
+color_mode = 0
+gradient_space = 0
+gradient_direction = Vector3(0, 1, 0)
+
+[sub_resource type="Resource" id="Shape4"]
+script = ExtResource("2")
+kind = 20
+size_2d = Vector2(0, 0)
+size_3d = Vector3(0, 0, 0)
+radius = 0.085
+height = 0
+thickness = 0
+roundness = 0
+start_degrees = 0
+span_degrees = 360
+sides = 3
+detail = 0
+capped = true
+
+[sub_resource type="Resource" id="Style4"]
+script = ExtResource("3")
+mode = 0
+color = Color(0.0235294122, 0.0980392173, 0.168627456, 1)
+secondary_color = Color(1, 1, 1, 0)
+color_mode = 0
+gradient_space = 0
+gradient_direction = Vector3(0, 1, 0)
+
+[sub_resource type="Resource" id="Shape5"]
+script = ExtResource("2")
+kind = 20
+size_2d = Vector2(0, 0)
+size_3d = Vector3(0, 0, 0)
+radius = 0.055
+height = 0
+thickness = 0
+roundness = 0
+start_degrees = 0
+span_degrees = 360
+sides = 3
+detail = 0
+capped = true
+
+[sub_resource type="Resource" id="Style5"]
+script = ExtResource("3")
+mode = 0
+color = Color(1, 0.776470602, 0.352941185, 1)
+secondary_color = Color(1, 1, 1, 0)
+color_mode = 0
+gradient_space = 0
+gradient_direction = Vector3(0, 1, 0)
+
+[sub_resource type="Resource" id="Shape6"]
+script = ExtResource("2")
+kind = 25
+size_2d = Vector2(0, 0)
+size_3d = Vector3(0, 0, 0)
+radius = 0.1
+height = 0
+thickness = 0.012
+roundness = 0
+start_degrees = 0
+span_degrees = 360
+sides = 3
+detail = 0
+capped = true
+
+[sub_resource type="Resource" id="Style6"]
+script = ExtResource("3")
+mode = 1
+color = Color(1, 0.776470602, 0.352941185, 0.5)
+secondary_color = Color(1, 1, 1, 0)
+color_mode = 0
+gradient_space = 0
+gradient_direction = Vector3(0, 1, 0)
+
+[sub_resource type="Resource" id="Shape7"]
+script = ExtResource("2")
+kind = 20
+size_2d = Vector2(0, 0)
+size_3d = Vector3(0, 0, 0)
+radius = 0.085
+height = 0
+thickness = 0
+roundness = 0
+start_degrees = 0
+span_degrees = 360
+sides = 3
+detail = 0
+capped = true
+
+[sub_resource type="Resource" id="Style7"]
+script = ExtResource("3")
+mode = 0
+color = Color(0.0235294122, 0.0980392173, 0.168627456, 1)
+secondary_color = Color(1, 1, 1, 0)
+color_mode = 0
+gradient_space = 0
+gradient_direction = Vector3(0, 1, 0)
+
+[sub_resource type="Resource" id="Shape8"]
+script = ExtResource("2")
+kind = 20
+size_2d = Vector2(0, 0)
+size_3d = Vector3(0, 0, 0)
+radius = 0.055
+height = 0
+thickness = 0
+roundness = 0
+start_degrees = 0
+span_degrees = 360
+sides = 3
+detail = 0
+capped = true
+
+[sub_resource type="Resource" id="Style8"]
+script = ExtResource("3")
+mode = 0
+color = Color(1, 0.776470602, 0.352941185, 1)
+secondary_color = Color(1, 1, 1, 0)
+color_mode = 0
+gradient_space = 0
+gradient_direction = Vector3(0, 1, 0)
+
+[sub_resource type="Resource" id="Shape9"]
+script = ExtResource("2")
+kind = 25
+size_2d = Vector2(0, 0)
+size_3d = Vector3(0, 0, 0)
+radius = 0.1
+height = 0
+thickness = 0.012
+roundness = 0
+start_degrees = 0
+span_degrees = 360
+sides = 3
+detail = 0
+capped = true
+
+[sub_resource type="Resource" id="Style9"]
+script = ExtResource("3")
+mode = 1
+color = Color(1, 0.776470602, 0.352941185, 0.5)
+secondary_color = Color(1, 1, 1, 0)
+color_mode = 0
+gradient_space = 0
+gradient_direction = Vector3(0, 1, 0)
+
+[sub_resource type="Resource" id="Shape10"]
+script = ExtResource("2")
+kind = 20
+size_2d = Vector2(0, 0)
+size_3d = Vector3(0, 0, 0)
+radius = 0.085
+height = 0
+thickness = 0
+roundness = 0
+start_degrees = 0
+span_degrees = 360
+sides = 3
+detail = 0
+capped = true
+
+[sub_resource type="Resource" id="Style10"]
+script = ExtResource("3")
+mode = 0
+color = Color(0.0235294122, 0.0980392173, 0.168627456, 1)
+secondary_color = Color(1, 1, 1, 0)
+color_mode = 0
+gradient_space = 0
+gradient_direction = Vector3(0, 1, 0)
+
+[sub_resource type="Resource" id="Shape11"]
+script = ExtResource("2")
+kind = 20
+size_2d = Vector2(0, 0)
+size_3d = Vector3(0, 0, 0)
+radius = 0.055
+height = 0
+thickness = 0
+roundness = 0
+start_degrees = 0
+span_degrees = 360
+sides = 3
+detail = 0
+capped = true
+
+[sub_resource type="Resource" id="Style11"]
+script = ExtResource("3")
+mode = 0
+color = Color(1, 0.776470602, 0.352941185, 1)
+secondary_color = Color(1, 1, 1, 0)
+color_mode = 0
+gradient_space = 0
+gradient_direction = Vector3(0, 1, 0)
+
+[sub_resource type="Resource" id="Shape12"]
+script = ExtResource("2")
+kind = 25
+size_2d = Vector2(0, 0)
+size_3d = Vector3(0, 0, 0)
+radius = 0.1
+height = 0
+thickness = 0.012
+roundness = 0
+start_degrees = 0
+span_degrees = 360
+sides = 3
+detail = 0
+capped = true
+
+[sub_resource type="Resource" id="Style12"]
+script = ExtResource("3")
+mode = 1
+color = Color(1, 0.776470602, 0.352941185, 0.5)
+secondary_color = Color(1, 1, 1, 0)
+color_mode = 0
+gradient_space = 0
+gradient_direction = Vector3(0, 1, 0)
+
+[sub_resource type="Resource" id="Shape13"]
+script = ExtResource("2")
+kind = 20
+size_2d = Vector2(0, 0)
+size_3d = Vector3(0, 0, 0)
+radius = 0.085
+height = 0
+thickness = 0
+roundness = 0
+start_degrees = 0
+span_degrees = 360
+sides = 3
+detail = 0
+capped = true
+
+[sub_resource type="Resource" id="Style13"]
+script = ExtResource("3")
+mode = 0
+color = Color(0.0235294122, 0.0980392173, 0.168627456, 1)
+secondary_color = Color(1, 1, 1, 0)
+color_mode = 0
+gradient_space = 0
+gradient_direction = Vector3(0, 1, 0)
+
+[sub_resource type="Resource" id="Shape14"]
+script = ExtResource("2")
+kind = 20
+size_2d = Vector2(0, 0)
+size_3d = Vector3(0, 0, 0)
+radius = 0.055
+height = 0
+thickness = 0
+roundness = 0
+start_degrees = 0
+span_degrees = 360
+sides = 3
+detail = 0
+capped = true
+
+[sub_resource type="Resource" id="Style14"]
+script = ExtResource("3")
+mode = 0
+color = Color(1, 0.776470602, 0.352941185, 1)
+secondary_color = Color(1, 1, 1, 0)
+color_mode = 0
+gradient_space = 0
+gradient_direction = Vector3(0, 1, 0)
+
+[sub_resource type="Resource" id="Shape15"]
+script = ExtResource("2")
+kind = 25
+size_2d = Vector2(0, 0)
+size_3d = Vector3(0, 0, 0)
+radius = 0.1
+height = 0
+thickness = 0.012
+roundness = 0
+start_degrees = 0
+span_degrees = 360
+sides = 3
+detail = 0
+capped = true
+
+[sub_resource type="Resource" id="Style15"]
+script = ExtResource("3")
+mode = 1
+color = Color(1, 0.776470602, 0.352941185, 0.5)
+secondary_color = Color(1, 1, 1, 0)
+color_mode = 0
+gradient_space = 0
+gradient_direction = Vector3(0, 1, 0)
+
+[sub_resource type="Resource" id="Shape16"]
+script = ExtResource("2")
+kind = 20
+size_2d = Vector2(0, 0)
+size_3d = Vector3(0, 0, 0)
+radius = 0.085
+height = 0
+thickness = 0
+roundness = 0
+start_degrees = 0
+span_degrees = 360
+sides = 3
+detail = 0
+capped = true
+
+[sub_resource type="Resource" id="Style16"]
+script = ExtResource("3")
+mode = 0
+color = Color(0.0235294122, 0.0980392173, 0.168627456, 1)
+secondary_color = Color(1, 1, 1, 0)
+color_mode = 0
+gradient_space = 0
+gradient_direction = Vector3(0, 1, 0)
+
+[sub_resource type="Resource" id="Shape17"]
+script = ExtResource("2")
+kind = 20
+size_2d = Vector2(0, 0)
+size_3d = Vector3(0, 0, 0)
+radius = 0.055
+height = 0
+thickness = 0
+roundness = 0
+start_degrees = 0
+span_degrees = 360
+sides = 3
+detail = 0
+capped = true
+
+[sub_resource type="Resource" id="Style17"]
+script = ExtResource("3")
+mode = 0
+color = Color(1, 0.776470602, 0.352941185, 1)
+secondary_color = Color(1, 1, 1, 0)
+color_mode = 0
+gradient_space = 0
+gradient_direction = Vector3(0, 1, 0)
+
+[sub_resource type="Resource" id="Shape18"]
+script = ExtResource("2")
+kind = 25
+size_2d = Vector2(0, 0)
+size_3d = Vector3(0, 0, 0)
+radius = 0.1
+height = 0
+thickness = 0.012
+roundness = 0
+start_degrees = 0
+span_degrees = 360
+sides = 3
+detail = 0
+capped = true
+
+[sub_resource type="Resource" id="Style18"]
+script = ExtResource("3")
+mode = 1
+color = Color(1, 0.776470602, 0.352941185, 0.5)
+secondary_color = Color(1, 1, 1, 0)
+color_mode = 0
+gradient_space = 0
+gradient_direction = Vector3(0, 1, 0)
+
+[sub_resource type="Resource" id="Shape19"]
+script = ExtResource("2")
+kind = 20
+size_2d = Vector2(0, 0)
+size_3d = Vector3(0, 0, 0)
+radius = 0.085
+height = 0
+thickness = 0
+roundness = 0
+start_degrees = 0
+span_degrees = 360
+sides = 3
+detail = 0
+capped = true
+
+[sub_resource type="Resource" id="Style19"]
+script = ExtResource("3")
+mode = 0
+color = Color(0.0235294122, 0.0980392173, 0.168627456, 1)
+secondary_color = Color(1, 1, 1, 0)
+color_mode = 0
+gradient_space = 0
+gradient_direction = Vector3(0, 1, 0)
+
+[sub_resource type="Resource" id="Shape20"]
+script = ExtResource("2")
+kind = 20
+size_2d = Vector2(0, 0)
+size_3d = Vector3(0, 0, 0)
+radius = 0.055
+height = 0
+thickness = 0
+roundness = 0
+start_degrees = 0
+span_degrees = 360
+sides = 3
+detail = 0
+capped = true
+
+[sub_resource type="Resource" id="Style20"]
+script = ExtResource("3")
+mode = 0
+color = Color(1, 0.776470602, 0.352941185, 1)
+secondary_color = Color(1, 1, 1, 0)
+color_mode = 0
+gradient_space = 0
+gradient_direction = Vector3(0, 1, 0)
+
+[sub_resource type="Resource" id="Shape21"]
+script = ExtResource("2")
+kind = 25
+size_2d = Vector2(0, 0)
+size_3d = Vector3(0, 0, 0)
+radius = 0.1
+height = 0
+thickness = 0.012
+roundness = 0
+start_degrees = 0
+span_degrees = 360
+sides = 3
+detail = 0
+capped = true
+
+[sub_resource type="Resource" id="Style21"]
+script = ExtResource("3")
+mode = 1
+color = Color(1, 0.776470602, 0.352941185, 0.5)
+secondary_color = Color(1, 1, 1, 0)
+color_mode = 0
+gradient_space = 0
+gradient_direction = Vector3(0, 1, 0)
+
+[sub_resource type="Resource" id="Shape22"]
+script = ExtResource("2")
+kind = 20
+size_2d = Vector2(0, 0)
+size_3d = Vector3(0, 0, 0)
+radius = 0.085
+height = 0
+thickness = 0
+roundness = 0
+start_degrees = 0
+span_degrees = 360
+sides = 3
+detail = 0
+capped = true
+
+[sub_resource type="Resource" id="Style22"]
+script = ExtResource("3")
+mode = 0
+color = Color(0.0235294122, 0.0980392173, 0.168627456, 1)
+secondary_color = Color(1, 1, 1, 0)
+color_mode = 0
+gradient_space = 0
+gradient_direction = Vector3(0, 1, 0)
+
+[sub_resource type="Resource" id="Shape23"]
+script = ExtResource("2")
+kind = 20
+size_2d = Vector2(0, 0)
+size_3d = Vector3(0, 0, 0)
+radius = 0.055
+height = 0
+thickness = 0
+roundness = 0
+start_degrees = 0
+span_degrees = 360
+sides = 3
+detail = 0
+capped = true
+
+[sub_resource type="Resource" id="Style23"]
+script = ExtResource("3")
+mode = 0
+color = Color(1, 0.776470602, 0.352941185, 1)
+secondary_color = Color(1, 1, 1, 0)
+color_mode = 0
+gradient_space = 0
+gradient_direction = Vector3(0, 1, 0)
+
+[sub_resource type="Resource" id="Shape24"]
+script = ExtResource("2")
+kind = 25
+size_2d = Vector2(0, 0)
+size_3d = Vector3(0, 0, 0)
+radius = 0.1
+height = 0
+thickness = 0.012
+roundness = 0
+start_degrees = 0
+span_degrees = 360
+sides = 3
+detail = 0
+capped = true
+
+[sub_resource type="Resource" id="Style24"]
+script = ExtResource("3")
+mode = 1
+color = Color(1, 0.776470602, 0.352941185, 0.5)
+secondary_color = Color(1, 1, 1, 0)
+color_mode = 0
+gradient_space = 0
+gradient_direction = Vector3(0, 1, 0)
+
+[sub_resource type="Resource" id="Shape25"]
+script = ExtResource("2")
+kind = 20
+size_2d = Vector2(0, 0)
+size_3d = Vector3(0, 0, 0)
+radius = 0.085
+height = 0
+thickness = 0
+roundness = 0
+start_degrees = 0
+span_degrees = 360
+sides = 3
+detail = 0
+capped = true
+
+[sub_resource type="Resource" id="Style25"]
+script = ExtResource("3")
+mode = 0
+color = Color(0.0235294122, 0.0980392173, 0.168627456, 1)
+secondary_color = Color(1, 1, 1, 0)
+color_mode = 0
+gradient_space = 0
+gradient_direction = Vector3(0, 1, 0)
+
+[sub_resource type="Resource" id="Shape26"]
+script = ExtResource("2")
+kind = 20
+size_2d = Vector2(0, 0)
+size_3d = Vector3(0, 0, 0)
+radius = 0.055
+height = 0
+thickness = 0
+roundness = 0
+start_degrees = 0
+span_degrees = 360
+sides = 3
+detail = 0
+capped = true
+
+[sub_resource type="Resource" id="Style26"]
+script = ExtResource("3")
+mode = 0
+color = Color(1, 0.776470602, 0.352941185, 1)
+secondary_color = Color(1, 1, 1, 0)
+color_mode = 0
+gradient_space = 0
+gradient_direction = Vector3(0, 1, 0)
+
+[sub_resource type="Resource" id="Shape27"]
+script = ExtResource("2")
+kind = 25
+size_2d = Vector2(0, 0)
+size_3d = Vector3(0, 0, 0)
+radius = 0.1
+height = 0
+thickness = 0.012
+roundness = 0
+start_degrees = 0
+span_degrees = 360
+sides = 3
+detail = 0
+capped = true
+
+[sub_resource type="Resource" id="Style27"]
+script = ExtResource("3")
+mode = 1
+color = Color(1, 0.776470602, 0.352941185, 0.5)
+secondary_color = Color(1, 1, 1, 0)
+color_mode = 0
+gradient_space = 0
+gradient_direction = Vector3(0, 1, 0)
+
+[sub_resource type="Resource" id="Shape28"]
+script = ExtResource("2")
+kind = 20
+size_2d = Vector2(0, 0)
+size_3d = Vector3(0, 0, 0)
+radius = 0.085
+height = 0
+thickness = 0
+roundness = 0
+start_degrees = 0
+span_degrees = 360
+sides = 3
+detail = 0
+capped = true
+
+[sub_resource type="Resource" id="Style28"]
+script = ExtResource("3")
+mode = 0
+color = Color(0.0235294122, 0.0980392173, 0.168627456, 1)
+secondary_color = Color(1, 1, 1, 0)
+color_mode = 0
+gradient_space = 0
+gradient_direction = Vector3(0, 1, 0)
+
+[sub_resource type="Resource" id="Shape29"]
+script = ExtResource("2")
+kind = 20
+size_2d = Vector2(0, 0)
+size_3d = Vector3(0, 0, 0)
+radius = 0.055
+height = 0
+thickness = 0
+roundness = 0
+start_degrees = 0
+span_degrees = 360
+sides = 3
+detail = 0
+capped = true
+
+[sub_resource type="Resource" id="Style29"]
+script = ExtResource("3")
+mode = 0
+color = Color(1, 0.776470602, 0.352941185, 1)
+secondary_color = Color(1, 1, 1, 0)
+color_mode = 0
+gradient_space = 0
+gradient_direction = Vector3(0, 1, 0)
+
+[sub_resource type="Resource" id="Shape30"]
+script = ExtResource("2")
+kind = 25
+size_2d = Vector2(0, 0)
+size_3d = Vector3(0, 0, 0)
+radius = 0.1
+height = 0
+thickness = 0.012
+roundness = 0
+start_degrees = 0
+span_degrees = 360
+sides = 3
+detail = 0
+capped = true
+
+[sub_resource type="Resource" id="Style30"]
+script = ExtResource("3")
+mode = 1
+color = Color(1, 0.776470602, 0.352941185, 0.5)
+secondary_color = Color(1, 1, 1, 0)
+color_mode = 0
+gradient_space = 0
+gradient_direction = Vector3(0, 1, 0)
+
+[sub_resource type="Resource" id="Shape31"]
+script = ExtResource("2")
+kind = 20
+size_2d = Vector2(0, 0)
+size_3d = Vector3(0, 0, 0)
+radius = 0.085
+height = 0
+thickness = 0
+roundness = 0
+start_degrees = 0
+span_degrees = 360
+sides = 3
+detail = 0
+capped = true
+
+[sub_resource type="Resource" id="Style31"]
+script = ExtResource("3")
+mode = 0
+color = Color(0.0235294122, 0.0980392173, 0.168627456, 1)
+secondary_color = Color(1, 1, 1, 0)
+color_mode = 0
+gradient_space = 0
+gradient_direction = Vector3(0, 1, 0)
+
+[sub_resource type="Resource" id="Shape32"]
+script = ExtResource("2")
+kind = 20
+size_2d = Vector2(0, 0)
+size_3d = Vector3(0, 0, 0)
+radius = 0.055
+height = 0
+thickness = 0
+roundness = 0
+start_degrees = 0
+span_degrees = 360
+sides = 3
+detail = 0
+capped = true
+
+[sub_resource type="Resource" id="Style32"]
+script = ExtResource("3")
+mode = 0
+color = Color(1, 0.776470602, 0.352941185, 1)
+secondary_color = Color(1, 1, 1, 0)
+color_mode = 0
+gradient_space = 0
+gradient_direction = Vector3(0, 1, 0)
+
+[sub_resource type="Resource" id="Shape33"]
+script = ExtResource("2")
+kind = 25
+size_2d = Vector2(0, 0)
+size_3d = Vector3(0, 0, 0)
+radius = 0.1
+height = 0
+thickness = 0.012
+roundness = 0
+start_degrees = 0
+span_degrees = 360
+sides = 3
+detail = 0
+capped = true
+
+[sub_resource type="Resource" id="Style33"]
+script = ExtResource("3")
+mode = 1
+color = Color(1, 0.776470602, 0.352941185, 0.5)
+secondary_color = Color(1, 1, 1, 0)
+color_mode = 0
+gradient_space = 0
+gradient_direction = Vector3(0, 1, 0)
+
+[sub_resource type="Resource" id="Shape34"]
+script = ExtResource("2")
+kind = 20
+size_2d = Vector2(0, 0)
+size_3d = Vector3(0, 0, 0)
+radius = 0.085
+height = 0
+thickness = 0
+roundness = 0
+start_degrees = 0
+span_degrees = 360
+sides = 3
+detail = 0
+capped = true
+
+[sub_resource type="Resource" id="Style34"]
+script = ExtResource("3")
+mode = 0
+color = Color(0.0235294122, 0.0980392173, 0.168627456, 1)
+secondary_color = Color(1, 1, 1, 0)
+color_mode = 0
+gradient_space = 0
+gradient_direction = Vector3(0, 1, 0)
+
+[sub_resource type="Resource" id="Shape35"]
+script = ExtResource("2")
+kind = 20
+size_2d = Vector2(0, 0)
+size_3d = Vector3(0, 0, 0)
+radius = 0.055
+height = 0
+thickness = 0
+roundness = 0
+start_degrees = 0
+span_degrees = 360
+sides = 3
+detail = 0
+capped = true
+
+[sub_resource type="Resource" id="Style35"]
+script = ExtResource("3")
+mode = 0
+color = Color(1, 0.776470602, 0.352941185, 1)
+secondary_color = Color(1, 1, 1, 0)
+color_mode = 0
+gradient_space = 0
+gradient_direction = Vector3(0, 1, 0)
+
+[sub_resource type="Resource" id="Shape36"]
+script = ExtResource("2")
+kind = 25
+size_2d = Vector2(0, 0)
+size_3d = Vector3(0, 0, 0)
+radius = 0.1
+height = 0
+thickness = 0.012
+roundness = 0
+start_degrees = 0
+span_degrees = 360
+sides = 3
+detail = 0
+capped = true
+
+[sub_resource type="Resource" id="Style36"]
+script = ExtResource("3")
+mode = 1
+color = Color(1, 0.776470602, 0.352941185, 0.5)
+secondary_color = Color(1, 1, 1, 0)
+color_mode = 0
+gradient_space = 0
+gradient_direction = Vector3(0, 1, 0)
+
+[node name="Geometry" type="Node3D"]
+
+[node name="Rings" type="Node3D" parent="."]
+
+[node name="Orbit0" type="Node3D" parent="Rings"]
+transform = Transform3D(0.980066577, 0.197240636, -0.0237831444, -0.19866934, 0.973018561, -0.117325934, -9.29738942e-11, 0.119712208, 0.992808636, 0, 0, 0)
+script = ExtResource("1")
+shape = SubResource("Shape1")
+style = SubResource("Style1")
+runtime_enabled = false
+depth_test = 4
+depth_write = 0
+face_cull = 0
+sorting_order = 0
+stencil_compare = 0
+stencil_flags = 0
+stencil_reference = 0
+metadata/reflected = false
+
+[node name="Orbit1" type="Node3D" parent="Rings"]
+transform = Transform3D(0.808027488, 0.533029722, -0.250940015, -0.589144783, 0.731064213, -0.344170794, -4.55046639e-10, 0.425939463, 0.904751663, 0, 0, 0)
+script = ExtResource("1")
+shape = SubResource("Shape2")
+style = SubResource("Style2")
+runtime_enabled = false
+depth_test = 4
+depth_write = 0
+face_cull = 0
+sorting_order = 0
+stencil_compare = 0
+stencil_flags = 0
+stencil_reference = 0
+metadata/reflected = false
+
+[node name="Orbit2" type="Node3D" parent="Rings"]
+transform = Transform3D(0.488872114, 0.632314655, -0.600984432, -0.872355496, 0.354352083, -0.336794536, -3.54288632e-09, 0.68892151, 0.724835969, 0, 0, 0)
+script = ExtResource("1")
+shape = SubResource("Shape3")
+style = SubResource("Style3")
+runtime_enabled = false
+depth_test = 4
+depth_write = 0
+face_cull = 0
+sorting_order = 0
+stencil_compare = 0
+stencil_flags = 0
+stencil_reference = 0
+metadata/reflected = false
+
+[node name="Sites" type="Node3D" parent="."]
+
+[node name="Site00Taipei" type="Node3D" parent="Sites"]
+position = Vector3(2.34690523, 1.28638458, -1.44182193)
+
+[node name="Backing" type="Node3D" parent="Sites/Site00Taipei"]
+transform = Transform3D(-0.133685061, -0.621394923, 0.772008301, -0.621394923, 0.659401307, 0.423152827, -0.772008301, -0.423152827, -0.474283754, -0.0038599968, -0.00211572647, 0.00237131119)
+script = ExtResource("1")
+shape = SubResource("Shape4")
+style = SubResource("Style4")
+runtime_enabled = false
+depth_test = 4
+depth_write = 0
+face_cull = 1
+sorting_order = 0
+stencil_compare = 0
+stencil_flags = 0
+stencil_reference = 0
+metadata/reflected = false
+
+[node name="Dot" type="Node3D" parent="Sites/Site00Taipei"]
+transform = Transform3D(-0.133685061, -0.621394923, 0.772008301, -0.621394923, 0.659401307, 0.423152827, -0.772008301, -0.423152827, -0.474283754, 0, 0, 0)
+script = ExtResource("1")
+shape = SubResource("Shape5")
+style = SubResource("Style5")
+runtime_enabled = false
+depth_test = 4
+depth_write = 0
+face_cull = 1
+sorting_order = 0
+stencil_compare = 0
+stencil_flags = 0
+stencil_reference = 0
+metadata/reflected = false
+
+[node name="Halo" type="Node3D" parent="Sites/Site00Taipei"]
+transform = Transform3D(-0.133685061, -0.621394923, 0.772008301, -0.621394923, 0.659401307, 0.423152827, -0.772008301, -0.423152827, -0.474283754, 0.0154402256, 0.00846302509, -0.00948572159)
+script = ExtResource("1")
+shape = SubResource("Shape6")
+style = SubResource("Style6")
+runtime_enabled = false
+depth_test = 4
+depth_write = 0
+face_cull = 1
+sorting_order = 0
+stencil_compare = 0
+stencil_flags = 0
+stencil_reference = 0
+metadata/reflected = false
+
+[node name="Site01Tokyo" type="Node3D" parent="Sites"]
+position = Vector3(1.59776402, 1.77303874, -1.88283908)
+
+[node name="Backing" type="Node3D" parent="Sites/Site01Tokyo"]
+transform = Transform3D(0.274298555, -0.805310898, 0.525580296, -0.805310898, 0.106346491, 0.583236458, -0.525580296, -0.583236458, -0.619354954, -0.00262784958, -0.00291609764, 0.00309669971)
+script = ExtResource("1")
+shape = SubResource("Shape7")
+style = SubResource("Style7")
+runtime_enabled = false
+depth_test = 4
+depth_write = 0
+face_cull = 1
+sorting_order = 0
+stencil_compare = 0
+stencil_flags = 0
+stencil_reference = 0
+metadata/reflected = false
+
+[node name="Dot" type="Node3D" parent="Sites/Site01Tokyo"]
+transform = Transform3D(0.274298555, -0.805310898, 0.525580296, -0.805310898, 0.106346491, 0.583236458, -0.525580296, -0.583236458, -0.619354954, 0, 0, 0)
+script = ExtResource("1")
+shape = SubResource("Shape8")
+style = SubResource("Style8")
+runtime_enabled = false
+depth_test = 4
+depth_write = 0
+face_cull = 1
+sorting_order = 0
+stencil_compare = 0
+stencil_flags = 0
+stencil_reference = 0
+metadata/reflected = false
+
+[node name="Halo" type="Node3D" parent="Sites/Site01Tokyo"]
+transform = Transform3D(0.274298555, -0.805310898, 0.525580296, -0.805310898, 0.106346491, 0.583236458, -0.525580296, -0.583236458, -0.619354954, 0.0105116367, 0.0116647482, -0.0123870373)
+script = ExtResource("1")
+shape = SubResource("Shape9")
+style = SubResource("Style9")
+runtime_enabled = false
+depth_test = 4
+depth_write = 0
+face_cull = 1
+sorting_order = 0
+stencil_compare = 0
+stencil_flags = 0
+stencil_reference = 0
+metadata/reflected = false
+
+[node name="Site02Osaka" type="Node3D" parent="Sites"]
+position = Vector3(1.75185668, 1.73033488, -1.78284574)
+
+[node name="Backing" type="Node3D" parent="Sites/Site02Osaka"]
+transform = Transform3D(0.196964012, -0.793170639, 0.576268637, -0.793170639, 0.216573513, 0.569189139, -0.576268637, -0.569189139, -0.586462475, -0.00288116932, -0.00284576416, 0.0029321909)
+script = ExtResource("1")
+shape = SubResource("Shape10")
+style = SubResource("Style10")
+runtime_enabled = false
+depth_test = 4
+depth_write = 0
+face_cull = 1
+sorting_order = 0
+stencil_compare = 0
+stencil_flags = 0
+stencil_reference = 0
+metadata/reflected = false
+
+[node name="Dot" type="Node3D" parent="Sites/Site02Osaka"]
+transform = Transform3D(0.196964012, -0.793170639, 0.576268637, -0.793170639, 0.216573513, 0.569189139, -0.576268637, -0.569189139, -0.586462475, 0, 0, 0)
+script = ExtResource("1")
+shape = SubResource("Shape11")
+style = SubResource("Style11")
+runtime_enabled = false
+depth_test = 4
+depth_write = 0
+face_cull = 1
+sorting_order = 0
+stencil_compare = 0
+stencil_flags = 0
+stencil_reference = 0
+metadata/reflected = false
+
+[node name="Halo" type="Node3D" parent="Sites/Site02Osaka"]
+transform = Transform3D(0.196964012, -0.793170639, 0.576268637, -0.793170639, 0.216573513, 0.569189139, -0.576268637, -0.569189139, -0.586462475, 0.0115253925, 0.0113837719, -0.0117292404)
+script = ExtResource("1")
+shape = SubResource("Shape12")
+style = SubResource("Style12")
+runtime_enabled = false
+depth_test = 4
+depth_write = 0
+face_cull = 1
+sorting_order = 0
+stencil_compare = 0
+stencil_flags = 0
+stencil_reference = 0
+metadata/reflected = false
+
+[node name="Site03NewChitoseAirport" type="Node3D" parent="Sites"]
+position = Vector3(1.38322234, 2.06453896, -1.75099242)
+
+[node name="Backing" type="Node3D" parent="Sites/Site03NewChitoseAirport"]
+transform = Transform3D(0.511735672, -0.72876258, 0.455007385, -0.72876258, -0.0877200486, 0.679124682, -0.455007385, -0.679124682, -0.575984376, -0.00227487087, -0.0033955574, 0.00287985802)
+script = ExtResource("1")
+shape = SubResource("Shape13")
+style = SubResource("Style13")
+runtime_enabled = false
+depth_test = 4
+depth_write = 0
+face_cull = 1
+sorting_order = 0
+stencil_compare = 0
+stencil_flags = 0
+stencil_reference = 0
+metadata/reflected = false
+
+[node name="Dot" type="Node3D" parent="Sites/Site03NewChitoseAirport"]
+transform = Transform3D(0.511735672, -0.72876258, 0.455007385, -0.72876258, -0.0877200486, 0.679124682, -0.455007385, -0.679124682, -0.575984376, 0, 0, 0)
+script = ExtResource("1")
+shape = SubResource("Shape14")
+style = SubResource("Style14")
+runtime_enabled = false
+depth_test = 4
+depth_write = 0
+face_cull = 1
+sorting_order = 0
+stencil_compare = 0
+stencil_flags = 0
+stencil_reference = 0
+metadata/reflected = false
+
+[node name="Halo" type="Node3D" parent="Sites/Site03NewChitoseAirport"]
+transform = Transform3D(0.511735672, -0.72876258, 0.455007385, -0.72876258, -0.0877200486, 0.679124682, -0.455007385, -0.679124682, -0.575984376, 0.00910019875, 0.013582468, -0.0115196705)
+script = ExtResource("1")
+shape = SubResource("Shape15")
+style = SubResource("Style15")
+runtime_enabled = false
+depth_test = 4
+depth_write = 0
+face_cull = 1
+sorting_order = 0
+stencil_compare = 0
+stencil_flags = 0
+stencil_reference = 0
+metadata/reflected = false
+
+[node name="Site04Copenhagen" type="Node3D" parent="Sites"]
+position = Vector3(0.373000503, 2.51063013, 1.67308319)
+
+[node name="Backing" type="Node3D" parent="Sites/Site04Copenhagen"]
+transform = Transform3D(0.990289533, -0.065360209, 0.122697531, -0.065360209, 0.560066796, 0.825865134, -0.122697531, -0.825865134, 0.550356329, -0.000613480806, -0.00412940979, -0.00275170803)
+script = ExtResource("1")
+shape = SubResource("Shape16")
+style = SubResource("Style16")
+runtime_enabled = false
+depth_test = 4
+depth_write = 0
+face_cull = 1
+sorting_order = 0
+stencil_compare = 0
+stencil_flags = 0
+stencil_reference = 0
+metadata/reflected = false
+
+[node name="Dot" type="Node3D" parent="Sites/Site04Copenhagen"]
+transform = Transform3D(0.990289533, -0.065360209, 0.122697531, -0.065360209, 0.560066796, 0.825865134, -0.122697531, -0.825865134, 0.550356329, 0, 0, 0)
+script = ExtResource("1")
+shape = SubResource("Shape17")
+style = SubResource("Style17")
+runtime_enabled = false
+depth_test = 4
+depth_write = 0
+face_cull = 1
+sorting_order = 0
+stencil_compare = 0
+stencil_flags = 0
+stencil_reference = 0
+metadata/reflected = false
+
+[node name="Halo" type="Node3D" parent="Sites/Site04Copenhagen"]
+transform = Transform3D(0.990289533, -0.065360209, 0.122697531, -0.065360209, 0.560066796, 0.825865134, -0.122697531, -0.825865134, 0.550356329, 0.00245395303, 0.0165171623, 0.0110071898)
+script = ExtResource("1")
+shape = SubResource("Shape18")
+style = SubResource("Style18")
+runtime_enabled = false
+depth_test = 4
+depth_write = 0
+face_cull = 1
+sorting_order = 0
+stencil_compare = 0
+stencil_flags = 0
+stencil_reference = 0
+metadata/reflected = false
+
+[node name="Site05Singapore" type="Node3D" parent="Sites"]
+position = Vector3(2.9508667, 0.0684072226, -0.7275334)
+
+[node name="Backing" type="Node3D" parent="Sites/Site05Singapore"]
+transform = Transform3D(-0.238654505, -0.0287145871, 0.970679907, -0.0287145871, 0.999334336, 0.0225023787, -0.970679907, -0.0225023787, -0.239320169, -0.0048532486, -0.000112511218, 0.00119656324)
+script = ExtResource("1")
+shape = SubResource("Shape19")
+style = SubResource("Style19")
+runtime_enabled = false
+depth_test = 4
+depth_write = 0
+face_cull = 1
+sorting_order = 0
+stencil_compare = 0
+stencil_flags = 0
+stencil_reference = 0
+metadata/reflected = false
+
+[node name="Dot" type="Node3D" parent="Sites/Site05Singapore"]
+transform = Transform3D(-0.238654505, -0.0287145871, 0.970679907, -0.0287145871, 0.999334336, 0.0225023787, -0.970679907, -0.0225023787, -0.239320169, 0, 0, 0)
+script = ExtResource("1")
+shape = SubResource("Shape20")
+style = SubResource("Style20")
+runtime_enabled = false
+depth_test = 4
+depth_write = 0
+face_cull = 1
+sorting_order = 0
+stencil_compare = 0
+stencil_flags = 0
+stencil_reference = 0
+metadata/reflected = false
+
+[node name="Halo" type="Node3D" parent="Sites/Site05Singapore"]
+transform = Transform3D(-0.238654505, -0.0287145871, 0.970679907, -0.0287145871, 0.999334336, 0.0225023787, -0.970679907, -0.0225023787, -0.239320169, 0.0194137096, 0.00045004487, -0.00478643179)
+script = ExtResource("1")
+shape = SubResource("Shape21")
+style = SubResource("Style21")
+runtime_enabled = false
+depth_test = 4
+depth_write = 0
+face_cull = 1
+sorting_order = 0
+stencil_compare = 0
+stencil_flags = 0
+stencil_reference = 0
+metadata/reflected = false
+
+[node name="Site06NewYork" type="Node3D" parent="Sites"]
+position = Vector3(-2.21508765, 1.98289394, 0.634915292)
+
+[node name="Backing" type="Node3D" parent="Sites/Site06NewYork"]
+transform = Transform3D(0.560801369, 0.393160171, -0.728647316, 0.393160171, 0.648052363, 0.652267751, 0.728647316, -0.652267751, 0.208853732, 0.00364303589, -0.00326120853, -0.00104421377)
+script = ExtResource("1")
+shape = SubResource("Shape22")
+style = SubResource("Style22")
+runtime_enabled = false
+depth_test = 4
+depth_write = 0
+face_cull = 1
+sorting_order = 0
+stencil_compare = 0
+stencil_flags = 0
+stencil_reference = 0
+metadata/reflected = false
+
+[node name="Dot" type="Node3D" parent="Sites/Site06NewYork"]
+transform = Transform3D(0.560801369, 0.393160171, -0.728647316, 0.393160171, 0.648052363, 0.652267751, 0.728647316, -0.652267751, 0.208853732, 0, 0, 0)
+script = ExtResource("1")
+shape = SubResource("Shape23")
+style = SubResource("Style23")
+runtime_enabled = false
+depth_test = 4
+depth_write = 0
+face_cull = 1
+sorting_order = 0
+stencil_compare = 0
+stencil_flags = 0
+stencil_reference = 0
+metadata/reflected = false
+
+[node name="Halo" type="Node3D" parent="Sites/Site06NewYork"]
+transform = Transform3D(0.560801369, 0.393160171, -0.728647316, 0.393160171, 0.648052363, 0.652267751, 0.728647316, -0.652267751, 0.208853732, -0.0145730972, 0.013045311, 0.00417709351)
+script = ExtResource("1")
+shape = SubResource("Shape24")
+style = SubResource("Style24")
+runtime_enabled = false
+depth_test = 4
+depth_write = 0
+face_cull = 1
+sorting_order = 0
+stencil_compare = 0
+stencil_flags = 0
+stencil_reference = 0
+metadata/reflected = false
+
+[node name="Site07Munich" type="Node3D" parent="Sites"]
+position = Vector3(0.407327384, 2.26395035, 1.98751414)
+
+[node name="Backing" type="Node3D" parent="Sites/Site07Munich"]
+transform = Transform3D(0.989144237, -0.0603369879, 0.133989281, -0.0603369879, 0.664643366, 0.74472054, -0.133989281, -0.74472054, 0.653787603, -0.000669926405, -0.00372362137, -0.00326883793)
+script = ExtResource("1")
+shape = SubResource("Shape25")
+style = SubResource("Style25")
+runtime_enabled = false
+depth_test = 4
+depth_write = 0
+face_cull = 1
+sorting_order = 0
+stencil_compare = 0
+stencil_flags = 0
+stencil_reference = 0
+metadata/reflected = false
+
+[node name="Dot" type="Node3D" parent="Sites/Site07Munich"]
+transform = Transform3D(0.989144237, -0.0603369879, 0.133989281, -0.0603369879, 0.664643366, 0.74472054, -0.133989281, -0.74472054, 0.653787603, 0, 0, 0)
+script = ExtResource("1")
+shape = SubResource("Shape26")
+style = SubResource("Style26")
+runtime_enabled = false
+depth_test = 4
+depth_write = 0
+face_cull = 1
+sorting_order = 0
+stencil_compare = 0
+stencil_flags = 0
+stencil_reference = 0
+metadata/reflected = false
+
+[node name="Halo" type="Node3D" parent="Sites/Site07Munich"]
+transform = Transform3D(0.989144237, -0.0603369879, 0.133989281, -0.0603369879, 0.664643366, 0.74472054, -0.133989281, -0.74472054, 0.653787603, 0.00267979503, 0.0148944855, 0.0130757093)
+script = ExtResource("1")
+shape = SubResource("Shape27")
+style = SubResource("Style27")
+runtime_enabled = false
+depth_test = 4
+depth_write = 0
+face_cull = 1
+sorting_order = 0
+stencil_compare = 0
+stencil_flags = 0
+stencil_reference = 0
+metadata/reflected = false
+
+[node name="Site08XiAn" type="Node3D" parent="Sites"]
+position = Vector3(2.37420321, 1.71498978, -0.814596951)
+
+[node name="Backing" type="Node3D" parent="Sites/Site08XiAn"]
+transform = Transform3D(0.166791529, -0.601862563, 0.780987994, -0.601862563, 0.565248605, 0.564141452, -0.780987994, -0.564141452, -0.267959866, -0.00390481949, -0.002820611, 0.0013397336)
+script = ExtResource("1")
+shape = SubResource("Shape28")
+style = SubResource("Style28")
+runtime_enabled = false
+depth_test = 4
+depth_write = 0
+face_cull = 1
+sorting_order = 0
+stencil_compare = 0
+stencil_flags = 0
+stencil_reference = 0
+metadata/reflected = false
+
+[node name="Dot" type="Node3D" parent="Sites/Site08XiAn"]
+transform = Transform3D(0.166791529, -0.601862563, 0.780987994, -0.601862563, 0.565248605, 0.564141452, -0.780987994, -0.564141452, -0.267959866, 0, 0, 0)
+script = ExtResource("1")
+shape = SubResource("Shape29")
+style = SubResource("Style29")
+runtime_enabled = false
+depth_test = 4
+depth_write = 0
+face_cull = 1
+sorting_order = 0
+stencil_compare = 0
+stencil_flags = 0
+stencil_reference = 0
+metadata/reflected = false
+
+[node name="Halo" type="Node3D" parent="Sites/Site08XiAn"]
+transform = Transform3D(0.166791529, -0.601862563, 0.780987994, -0.601862563, 0.565248605, 0.564141452, -0.780987994, -0.564141452, -0.267959866, 0.0156197548, 0.0112828016, -0.00535923243)
+script = ExtResource("1")
+shape = SubResource("Shape30")
+style = SubResource("Style30")
+runtime_enabled = false
+depth_test = 4
+depth_write = 0
+face_cull = 1
+sorting_order = 0
+stencil_compare = 0
+stencil_flags = 0
+stencil_reference = 0
+metadata/reflected = false
+
+[node name="Site09NewDelhi" type="Node3D" parent="Sites"]
+position = Vector3(2.60248852, 1.45587075, 0.590841055)
+
+[node name="Backing" type="Node3D" parent="Sites/Site09NewDelhi"]
+transform = Transform3D(0.38638363, -0.343266081, 0.856081846, -0.343266081, 0.807971873, 0.478904858, -0.856081846, -0.478904858, 0.194355502, -0.00428032875, -0.002394557, -0.000971794128)
+script = ExtResource("1")
+shape = SubResource("Shape31")
+style = SubResource("Style31")
+runtime_enabled = false
+depth_test = 4
+depth_write = 0
+face_cull = 1
+sorting_order = 0
+stencil_compare = 0
+stencil_flags = 0
+stencil_reference = 0
+metadata/reflected = false
+
+[node name="Dot" type="Node3D" parent="Sites/Site09NewDelhi"]
+transform = Transform3D(0.38638363, -0.343266081, 0.856081846, -0.343266081, 0.807971873, 0.478904858, -0.856081846, -0.478904858, 0.194355502, 0, 0, 0)
+script = ExtResource("1")
+shape = SubResource("Shape32")
+style = SubResource("Style32")
+runtime_enabled = false
+depth_test = 4
+depth_write = 0
+face_cull = 1
+sorting_order = 0
+stencil_compare = 0
+stencil_flags = 0
+stencil_reference = 0
+metadata/reflected = false
+
+[node name="Halo" type="Node3D" parent="Sites/Site09NewDelhi"]
+transform = Transform3D(0.38638363, -0.343266081, 0.856081846, -0.343266081, 0.807971873, 0.478904858, -0.856081846, -0.478904858, 0.194355502, 0.0171217918, 0.00957798958, 0.00388711691)
+script = ExtResource("1")
+shape = SubResource("Shape33")
+style = SubResource("Style33")
+runtime_enabled = false
+depth_test = 4
+depth_write = 0
+face_cull = 1
+sorting_order = 0
+stencil_compare = 0
+stencil_flags = 0
+stencil_reference = 0
+metadata/reflected = false
+
+[node name="Site10Leh" type="Node3D" parent="Sites"]
+position = Vector3(2.45683503, 1.7066524, 0.541202009)
+
+[node name="Backing" type="Node3D" parent="Sites/Site10Leh"]
+transform = Transform3D(0.445566405, -0.385140007, 0.808169377, -0.385140007, 0.732460611, 0.561398808, -0.808169377, -0.561398808, 0.178027017, -0.00404071808, -0.00280702114, -0.000890135765)
+script = ExtResource("1")
+shape = SubResource("Shape34")
+style = SubResource("Style34")
+runtime_enabled = false
+depth_test = 4
+depth_write = 0
+face_cull = 1
+sorting_order = 0
+stencil_compare = 0
+stencil_flags = 0
+stencil_reference = 0
+metadata/reflected = false
+
+[node name="Dot" type="Node3D" parent="Sites/Site10Leh"]
+transform = Transform3D(0.445566405, -0.385140007, 0.808169377, -0.385140007, 0.732460611, 0.561398808, -0.808169377, -0.561398808, 0.178027017, 0, 0, 0)
+script = ExtResource("1")
+shape = SubResource("Shape35")
+style = SubResource("Style35")
+runtime_enabled = false
+depth_test = 4
+depth_write = 0
+face_cull = 1
+sorting_order = 0
+stencil_compare = 0
+stencil_flags = 0
+stencil_reference = 0
+metadata/reflected = false
+
+[node name="Halo" type="Node3D" parent="Sites/Site10Leh"]
+transform = Transform3D(0.445566405, -0.385140007, 0.808169377, -0.385140007, 0.732460611, 0.561398808, -0.808169377, -0.561398808, 0.178027017, 0.0161633492, 0.0112279654, 0.00356054306)
+script = ExtResource("1")
+shape = SubResource("Shape36")
+style = SubResource("Style36")
+runtime_enabled = false
+depth_test = 4
+depth_write = 0
+face_cull = 1
+sorting_order = 0
+stencil_compare = 0
+stencil_flags = 0
+stencil_reference = 0
+metadata/reflected = false

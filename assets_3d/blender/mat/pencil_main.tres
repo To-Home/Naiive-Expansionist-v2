@@ -1,0 +1,12 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://dxhlgk6jwliw3"]
+
+[ext_resource type="Texture2D" uid="uid://6ux26v81ieq" path="res://assets_3d/blender/practice2_ScratchesLight001_OVERLAY_VAR1_4K.jpg" id="1_2syxt"]
+
+[resource]
+resource_name = "pencil_main"
+cull_mode = 2
+albedo_color = Color(0.9063355, 0.5279315, 0.00072311703, 1)
+metallic_texture = ExtResource("1_2syxt")
+metallic_texture_channel = 2
+roughness_texture = ExtResource("1_2syxt")
+roughness_texture_channel = 1

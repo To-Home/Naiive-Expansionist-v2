@@ -1,0 +1,14 @@
+[remap]
+
+importer="glsl"
+type="RDShaderFile"
+uid="uid://4ko345gu44nc"
+path="res://.godot/imported/jump_flood.glsl-0654a71683f26782341f42dfe9877b2c.res"
+
+[deps]
+
+source_file="res://shader/jump_flood.glsl"
+dest_files=["res://.godot/imported/jump_flood.glsl-0654a71683f26782341f42dfe9877b2c.res"]
+
+[params]
+

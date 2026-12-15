@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://b4m2pxfcdfiii"]
+
+[resource]
+resource_name = "switch_monitor"
+cull_mode = 2
+vertex_color_use_as_albedo = true
+albedo_color = Color(0.3813837, 0.36408335, 0.35318077, 1)
+roughness = 0.12386707

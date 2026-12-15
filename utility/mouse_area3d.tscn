@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://bec4ddl47v7df"]
+
+[ext_resource type="Script" uid="uid://nqe1ob0v0amx" path="res://utility/mouse_area3d.gd" id="1_8nawd"]
+
+[node name="mouse_area3d" type="Area3D" unique_id=561958604]
+monitoring = false
+monitorable = false
+script = ExtResource("1_8nawd")
+
+[connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]

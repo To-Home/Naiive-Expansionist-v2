@@ -1,0 +1,645 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://addons/mold/ui/mold_primitive_control.gd" id="1"]
+[ext_resource type="Script" path="res://addons/mold/authoring/mold_shape_resource.gd" id="2"]
+[ext_resource type="Script" path="res://addons/mold/authoring/mold_style_resource.gd" id="3"]
+
+[sub_resource type="Resource" id="Shape0"]
+resource_local_to_scene = true
+script = ExtResource("2")
+kind = 20
+radius = 1.34
+start_degrees = 0
+span_degrees = 360
+
+[sub_resource type="Resource" id="Style0"]
+resource_local_to_scene = true
+script = ExtResource("3")
+gradient_space = 1
+mode = 1
+color = Color(0.018, 0.028, 0.045, 0.78)
+
+[sub_resource type="Resource" id="Shape1"]
+resource_local_to_scene = true
+script = ExtResource("2")
+kind = 25
+radius = 1.34
+thickness = 0.018
+start_degrees = 0
+span_degrees = 360
+
+[sub_resource type="Resource" id="Style1"]
+resource_local_to_scene = true
+script = ExtResource("3")
+gradient_space = 1
+mode = 1
+color = Color(0.5, 0.65, 0.76, 0.2)
+
+[sub_resource type="Resource" id="Shape2"]
+resource_local_to_scene = true
+script = ExtResource("2")
+kind = 25
+radius = 1.18
+thickness = 0.018
+start_degrees = 0
+span_degrees = 360
+
+[sub_resource type="Resource" id="Style2"]
+resource_local_to_scene = true
+script = ExtResource("3")
+gradient_space = 1
+mode = 1
+color = Color(0.76, 0.84, 0.9, 0.3)
+
+[sub_resource type="Resource" id="Shape3"]
+resource_local_to_scene = true
+script = ExtResource("2")
+kind = 25
+radius = 0.73
+thickness = 0.012
+start_degrees = 0
+span_degrees = 360
+
+[sub_resource type="Resource" id="Style3"]
+resource_local_to_scene = true
+script = ExtResource("3")
+gradient_space = 1
+mode = 1
+color = Color(0.5, 0.65, 0.76, 0.2)
+
+[sub_resource type="Resource" id="Shape45"]
+resource_local_to_scene = true
+script = ExtResource("2")
+kind = 25
+radius = 0.42
+thickness = 0.055
+start_degrees = 104
+span_degrees = 164
+
+[sub_resource type="Resource" id="Style45"]
+resource_local_to_scene = true
+script = ExtResource("3")
+gradient_space = 1
+mode = 1
+color = Color(0.12, 0.52, 0.68, 0.24)
+
+[sub_resource type="Resource" id="Shape46"]
+resource_local_to_scene = true
+script = ExtResource("2")
+kind = 25
+radius = 0.42
+thickness = 0.055
+start_degrees = 104
+span_degrees = 100
+
+[sub_resource type="Resource" id="Style46"]
+resource_local_to_scene = true
+script = ExtResource("3")
+gradient_space = 1
+mode = 2
+color = Color(0.18, 0.82, 1, 0.95)
+
+[sub_resource type="Resource" id="Shape47"]
+resource_local_to_scene = true
+script = ExtResource("2")
+kind = 25
+radius = 0.51
+thickness = 0.022
+start_degrees = 96
+span_degrees = 180
+dashed = true
+dash_count = 16
+dash_spacing = 0.52
+dash_type = 2
+dash_modifier = 0.75
+
+[sub_resource type="Resource" id="Style47"]
+resource_local_to_scene = true
+script = ExtResource("3")
+gradient_space = 1
+mode = 2
+color = Color(1, 0.74, 0.14, 0)
+
+[sub_resource type="Resource" id="Shape48"]
+resource_local_to_scene = true
+script = ExtResource("2")
+kind = 5
+thickness = 0.018
+roundness = 0.06
+size_2d = Vector2(0.34, 0.28)
+start_degrees = 0
+span_degrees = 360
+
+[sub_resource type="Resource" id="Style48"]
+resource_local_to_scene = true
+script = ExtResource("3")
+gradient_space = 1
+mode = 1
+color = Color(0.76, 0.84, 0.9, 0.3)
+
+[sub_resource type="Resource" id="ShapeTachMinorTrack"]
+resource_local_to_scene = true
+script = ExtResource("2")
+kind = 25
+radius = 1.0750000000000002
+thickness = 0.09
+start_degrees = -130.42638719637642
+span_degrees = 221.85277439275285
+dashed = true
+dash_count = 35
+dash_spacing = 0.8688039395764842
+dash_type = 0
+
+[sub_resource type="Resource" id="StyleTachMinorTrack"]
+resource_local_to_scene = true
+script = ExtResource("3")
+gradient_space = 1
+mode = 1
+color = Color(0.72, 0.8, 0.86, 0.16)
+
+[sub_resource type="Resource" id="ShapeTachMinorFill"]
+resource_local_to_scene = true
+script = ExtResource("2")
+kind = 25
+radius = 1.0750000000000002
+thickness = 0.09
+start_degrees = -130.42638719637642
+span_degrees = 221.85277439275285
+dashed = true
+dash_count = 35
+dash_spacing = 0.8688039395764842
+dash_type = 0
+
+[sub_resource type="Resource" id="StyleTachMinorFill"]
+resource_local_to_scene = true
+script = ExtResource("3")
+gradient_space = 1
+mode = 1
+color = Color(0.94, 0.97, 0.98, 0.98)
+
+[sub_resource type="Resource" id="ShapeTachMajorTrack"]
+resource_local_to_scene = true
+script = ExtResource("2")
+kind = 25
+radius = 1.04
+thickness = 0.16
+start_degrees = -130.71619724391354
+span_degrees = 196.43239448782705
+dashed = true
+dash_count = 7
+dash_spacing = 0.9559263234514751
+dash_type = 0
+
+[sub_resource type="Resource" id="StyleTachMajorTrack"]
+resource_local_to_scene = true
+script = ExtResource("3")
+gradient_space = 1
+mode = 1
+color = Color(0.72, 0.8, 0.86, 0.16)
+
+[sub_resource type="Resource" id="ShapeTachMajorFill"]
+resource_local_to_scene = true
+script = ExtResource("2")
+kind = 25
+radius = 1.04
+thickness = 0.16
+start_degrees = -130.71619724391354
+span_degrees = 196.43239448782705
+dashed = true
+dash_count = 7
+dash_spacing = 0.9559263234514751
+dash_type = 0
+
+[sub_resource type="Resource" id="StyleTachMajorFill"]
+resource_local_to_scene = true
+script = ExtResource("3")
+gradient_space = 1
+mode = 1
+color = Color(0.94, 0.97, 0.98, 0.98)
+
+[sub_resource type="Resource" id="ShapeRedlineMinorTrack"]
+resource_local_to_scene = true
+script = ExtResource("2")
+kind = 25
+radius = 1.0750000000000002
+thickness = 0.09
+start_degrees = 97.07361280362358
+span_degrees = 33.352774392752856
+dashed = true
+dash_count = 6
+dash_spacing = 0.8688039395764842
+dash_type = 0
+
+[sub_resource type="Resource" id="StyleRedlineMinorTrack"]
+resource_local_to_scene = true
+script = ExtResource("3")
+gradient_space = 1
+mode = 1
+color = Color(1, 0.22, 0.28, 0.24)
+
+[sub_resource type="Resource" id="ShapeRedlineMinorFill"]
+resource_local_to_scene = true
+script = ExtResource("2")
+kind = 25
+radius = 1.0750000000000002
+thickness = 0.09
+start_degrees = 97.07361280362358
+span_degrees = 33.352774392752856
+dashed = true
+dash_count = 6
+dash_spacing = 0.8688039395764842
+dash_type = 0
+
+[sub_resource type="Resource" id="StyleRedlineMinorFill"]
+resource_local_to_scene = true
+script = ExtResource("3")
+gradient_space = 1
+mode = 1
+color = Color(1, 0.22, 0.28, 0.92)
+
+[sub_resource type="Resource" id="ShapeRedlineMajorTrack"]
+resource_local_to_scene = true
+script = ExtResource("2")
+kind = 25
+radius = 1.04
+thickness = 0.16
+start_degrees = 96.78380275608649
+span_degrees = 33.93239448782706
+dashed = true
+dash_count = 2
+dash_spacing = 0.9559263234514751
+dash_type = 0
+
+[sub_resource type="Resource" id="StyleRedlineMajorTrack"]
+resource_local_to_scene = true
+script = ExtResource("3")
+gradient_space = 1
+mode = 1
+color = Color(1, 0.22, 0.28, 0.24)
+
+[sub_resource type="Resource" id="ShapeRedlineMajorFill"]
+resource_local_to_scene = true
+script = ExtResource("2")
+kind = 25
+radius = 1.04
+thickness = 0.16
+start_degrees = 96.78380275608649
+span_degrees = 33.93239448782706
+dashed = true
+dash_count = 2
+dash_spacing = 0.9559263234514751
+dash_type = 0
+
+[sub_resource type="Resource" id="StyleRedlineMajorFill"]
+resource_local_to_scene = true
+script = ExtResource("3")
+gradient_space = 1
+mode = 1
+color = Color(1, 0.22, 0.28, 0.92)
+
+[node name="Speedometer" type="Control"]
+position = Vector2(1140, 600)
+scale = Vector2(80, -80)
+mouse_filter = 2
+
+[node name="Plate" type="Control" parent="."]
+position = Vector2(0, 0)
+rotation = 0.0
+script = ExtResource("1")
+sizing = 1
+mouse_filter = 2
+shape = SubResource("Shape0")
+style = SubResource("Style0")
+z_index = -30
+
+[node name="OuterRim" type="Control" parent="."]
+position = Vector2(0, 0)
+rotation = 0.0
+script = ExtResource("1")
+sizing = 1
+mouse_filter = 2
+shape = SubResource("Shape1")
+style = SubResource("Style1")
+z_index = -20
+
+[node name="TachRim" type="Control" parent="."]
+position = Vector2(0, 0)
+rotation = 0.0
+script = ExtResource("1")
+sizing = 1
+mouse_filter = 2
+shape = SubResource("Shape2")
+style = SubResource("Style2")
+z_index = -10
+
+[node name="InnerRim" type="Control" parent="."]
+position = Vector2(0, 0)
+rotation = 0.0
+script = ExtResource("1")
+sizing = 1
+mouse_filter = 2
+shape = SubResource("Shape3")
+style = SubResource("Style3")
+z_index = -10
+
+[node name="BoostTrack" type="Control" parent="."]
+position = Vector2(-1.86, -0.18)
+rotation = 0.0
+script = ExtResource("1")
+sizing = 1
+mouse_filter = 2
+shape = SubResource("Shape45")
+style = SubResource("Style45")
+z_index = 4
+
+[node name="BoostFill" type="Control" parent="."]
+position = Vector2(-1.86, -0.18)
+rotation = 0.0
+script = ExtResource("1")
+sizing = 1
+mouse_filter = 2
+shape = SubResource("Shape46")
+style = SubResource("Style46")
+z_index = 12
+
+[node name="BoostReady" type="Control" parent="."]
+position = Vector2(-1.86, -0.18)
+rotation = 0.0
+script = ExtResource("1")
+sizing = 1
+mouse_filter = 2
+shape = SubResource("Shape47")
+style = SubResource("Style47")
+z_index = 14
+
+[node name="GearPlate" type="Control" parent="."]
+position = Vector2(0, -0.55)
+rotation = 0.0
+script = ExtResource("1")
+sizing = 1
+mouse_filter = 2
+shape = SubResource("Shape48")
+style = SubResource("Style48")
+z_index = 10
+
+[node name="Labels" type="Control" parent="."]
+scale = Vector2(0.0125, -0.0125)
+z_index = 100
+mouse_filter = 2
+
+[node name="Speed" type="Label" parent="Labels"]
+offset_left = -95.0
+offset_top = -42.4
+offset_right = 95.0
+offset_bottom = 29.6
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.94, 0.97, 0.98, 0.98)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.88)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 54
+text = "096"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/gauge_position = Vector2(0, 0.08)
+
+[node name="Gear" type="Label" parent="Labels"]
+offset_left = -45.0
+offset_top = 29.0
+offset_right = 45.0
+offset_bottom = 59.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.94, 0.97, 0.98, 0.98)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.88)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 16
+text = "3"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/gauge_position = Vector2(0, -0.55)
+
+[node name="Boost" type="Label" parent="Labels"]
+offset_left = -193.8
+offset_top = 42.599999999999994
+offset_right = -103.80000000000001
+offset_bottom = 72.6
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.18, 0.82, 1, 0.95)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.88)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 12
+text = "N2O"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/gauge_position = Vector2(-1.86, -0.72)
+
+[node name="Units" type="Label" parent="Labels"]
+offset_left = -45.0
+offset_top = -59.0
+offset_right = 45.0
+offset_bottom = -29.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.72, 0.79, 0.84, 0.72)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.88)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 11
+text = "KM/H"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/gauge_position = Vector2(0, 0.55)
+
+[node name="Rpm1" type="Label" parent="Labels"]
+offset_left = -98.92952879557606
+offset_top = 30.252247721932363
+offset_right = -8.929528795576054
+offset_bottom = 60.25224772193236
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.72, 0.79, 0.84, 0.72)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.88)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 10
+text = "1"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/gauge_position = Vector2(-0.6741191099447007, -0.5656530965241545)
+
+[node name="Rpm2" type="Label" parent="Labels"]
+offset_left = -115.31248725381214
+offset_top = -11.490849649486915
+offset_right = -25.312487253812137
+offset_bottom = 18.509150350513085
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.72, 0.79, 0.84, 0.72)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.88)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 10
+text = "2"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/gauge_position = Vector2(-0.8789060906726517, -0.04386437938141356)
+
+[node name="Rpm3" type="Label" parent="Labels"]
+offset_left = -103.16720971184606
+offset_top = -54.65773208767898
+offset_right = -13.167209711846048
+offset_bottom = -24.65773208767898
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.72, 0.79, 0.84, 0.72)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.88)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 10
+text = "3"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/gauge_position = Vector2(-0.7270901213980756, 0.4957216510959872)
+
+[node name="Rpm4" type="Label" parent="Labels"]
+offset_left = -67.42146017771859
+offset_top = -81.73408517016608
+offset_right = 22.57853982228142
+offset_bottom = -51.73408517016608
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.72, 0.79, 0.84, 0.72)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.88)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 10
+text = "4"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/gauge_position = Vector2(-0.2802682522214822, 0.834176064627076)
+
+[node name="Rpm5" type="Label" parent="Labels"]
+offset_left = -22.5785398222814
+offset_top = -81.73408517016608
+offset_right = 67.4214601777186
+offset_bottom = -51.73408517016608
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.72, 0.79, 0.84, 0.72)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.88)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 10
+text = "5"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/gauge_position = Vector2(0.2802682522214825, 0.8341760646270759)
+
+[node name="Rpm6" type="Label" parent="Labels"]
+offset_left = 13.167209711846041
+offset_top = -54.65773208767899
+offset_right = 103.16720971184604
+offset_bottom = -24.657732087678987
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.72, 0.79, 0.84, 0.72)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.88)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 10
+text = "6"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/gauge_position = Vector2(0.7270901213980755, 0.4957216510959873)
+
+[node name="Rpm7" type="Label" parent="Labels"]
+offset_left = 25.312487253812137
+offset_top = -11.490849649486915
+offset_right = 115.31248725381214
+offset_bottom = 18.509150350513085
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.42, 0.46, 0.72)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.88)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 10
+text = "7"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/gauge_position = Vector2(0.8789060906726517, -0.04386437938141356)
+
+[node name="Rpm8" type="Label" parent="Labels"]
+offset_left = 8.929528795576054
+offset_top = 30.252247721932363
+offset_right = 98.92952879557606
+offset_bottom = 60.25224772193236
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.42, 0.46, 0.72)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.88)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 10
+text = "8"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/gauge_position = Vector2(0.6741191099447007, -0.5656530965241545)
+
+[node name="TachMinorTrack" type="Control" parent="."]
+script = ExtResource("1")
+sizing = 1
+mouse_filter = 2
+shape = SubResource("ShapeTachMinorTrack")
+style = SubResource("StyleTachMinorTrack")
+z_index = 20
+
+[node name="TachMinorFill" type="Control" parent="."]
+script = ExtResource("1")
+sizing = 1
+mouse_filter = 2
+shape = SubResource("ShapeTachMinorFill")
+style = SubResource("StyleTachMinorFill")
+z_index = 22
+
+[node name="TachMajorTrack" type="Control" parent="."]
+script = ExtResource("1")
+sizing = 1
+mouse_filter = 2
+shape = SubResource("ShapeTachMajorTrack")
+style = SubResource("StyleTachMajorTrack")
+z_index = 20
+
+[node name="TachMajorFill" type="Control" parent="."]
+script = ExtResource("1")
+sizing = 1
+mouse_filter = 2
+shape = SubResource("ShapeTachMajorFill")
+style = SubResource("StyleTachMajorFill")
+z_index = 22
+
+[node name="RedlineMinorTrack" type="Control" parent="."]
+script = ExtResource("1")
+sizing = 1
+mouse_filter = 2
+shape = SubResource("ShapeRedlineMinorTrack")
+style = SubResource("StyleRedlineMinorTrack")
+z_index = 20
+
+[node name="RedlineMinorFill" type="Control" parent="."]
+script = ExtResource("1")
+sizing = 1
+mouse_filter = 2
+shape = SubResource("ShapeRedlineMinorFill")
+style = SubResource("StyleRedlineMinorFill")
+z_index = 22
+
+[node name="RedlineMajorTrack" type="Control" parent="."]
+script = ExtResource("1")
+sizing = 1
+mouse_filter = 2
+shape = SubResource("ShapeRedlineMajorTrack")
+style = SubResource("StyleRedlineMajorTrack")
+z_index = 20
+
+[node name="RedlineMajorFill" type="Control" parent="."]
+script = ExtResource("1")
+sizing = 1
+mouse_filter = 2
+shape = SubResource("ShapeRedlineMajorFill")
+style = SubResource("StyleRedlineMajorFill")
+z_index = 22
+

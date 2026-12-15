@@ -1,0 +1,231 @@
+[remap]
+
+importer="scene"
+importer_version=1
+type="PackedScene"
+uid="uid://ktejjb1pngjm"
+path="res://.godot/imported/practice2.blend-7a3259d1154e5c238c6b313ea9dba70b.scn"
+
+[deps]
+
+source_file="res://assets_3d/blender/practice2.blend"
+dest_files=["res://.godot/imported/practice2.blend-7a3259d1154e5c238c6b313ea9dba70b.scn"]
+
+[params]
+
+nodes/root_type=""
+nodes/root_name=""
+nodes/root_script=null
+mesh_library/use_node_names_as_mesh_names=false
+array_mesh/deduplicate_surfaces=true
+nodes/apply_root_scale=true
+nodes/root_scale=1.0
+nodes/import_as_skeleton_bones=false
+nodes/use_name_suffixes=true
+nodes/use_node_type_suffixes=true
+meshes/ensure_tangents=true
+meshes/generate_lods=true
+meshes/create_shadow_meshes=true
+meshes/light_baking=1
+meshes/lightmap_texel_size=0.2
+meshes/force_disable_compression=false
+skins/use_named_skins=true
+animation/import=true
+animation/fps=30
+animation/trimming=false
+animation/remove_immutable_tracks=true
+animation/import_rest_as_RESET=false
+import_script/path=""
+materials/extract=0
+materials/extract_format=0
+materials/extract_path=""
+_subresources={
+"materials": {
+"Material": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets_3d/blender/mat/Material.tres",
+"use_external/path": "uid://d2sujhbc7xlmo"
+},
+"Material.001": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets_3d/blender/mat/Material.001.tres",
+"use_external/path": "uid://ipshn74mc1al"
+},
+"Material.002": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets_3d/blender/mat/Material.002.tres",
+"use_external/path": "uid://bbq2s0lqvbo7x"
+},
+"Material.003": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets_3d/blender/mat/Material.003.tres",
+"use_external/path": "uid://c3l1t7kjhka3j"
+},
+"Material.004": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets_3d/blender/mat/Material.004.tres",
+"use_external/path": "uid://5tiqpykeaoy0"
+},
+"Material.005": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets_3d/blender/mat/Material.005.tres",
+"use_external/path": "uid://kigi0eq8j5yj"
+},
+"Material.006": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets_3d/blender/mat/Material.006.tres",
+"use_external/path": "uid://cyl0rllm3ilki"
+},
+"Material.007": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets_3d/blender/mat/Material.007.tres",
+"use_external/path": "uid://c0ndt8v02iaeu"
+},
+"Material.008": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets_3d/blender/mat/Material.008.tres",
+"use_external/path": "uid://6tfs4661756u"
+},
+"Material.009": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets_3d/blender/mat/Material.009.tres",
+"use_external/path": "uid://cbqilqem567g5"
+},
+"Material.010": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets_3d/blender/mat/Material.010.tres",
+"use_external/path": "uid://cvrw8vonp436e"
+},
+"Material.011": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets_3d/blender/mat/Material.011.tres",
+"use_external/path": "uid://ck73v3a0alrjh"
+},
+"Material.012": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets_3d/blender/mat/Material.012.tres",
+"use_external/path": "uid://dx4xosjby13xd"
+},
+"Material.013": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets_3d/blender/mat/Material.013.tres",
+"use_external/path": "uid://cyyh1inql5g3t"
+},
+"Material.014": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets_3d/blender/mat/Material.014.tres",
+"use_external/path": "uid://daquucxeh0utc"
+},
+"Material.015": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets_3d/blender/mat/Material.015.tres",
+"use_external/path": "uid://dvdo8e7vi8em1"
+},
+"Material.016": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets_3d/blender/mat/Material.016.tres",
+"use_external/path": "uid://b3cxdxaxa3t8d"
+},
+"Material.018": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets_3d/blender/mat/Material.018.tres",
+"use_external/path": "uid://db3vyx28xahqr"
+},
+"Material.019": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets_3d/blender/mat/Material.019.tres",
+"use_external/path": "uid://v5t1nidbthmc"
+},
+"Material.025": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets_3d/blender/mat/Material.025.tres",
+"use_external/path": "uid://dcus7w4mcju4c"
+},
+"Material.037": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets_3d/blender/mat/Material.037.tres",
+"use_external/path": "uid://bxh41ubt3gcql"
+},
+"bulb": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets_3d/blender/mat/bulb.tres",
+"use_external/path": "uid://bi840n0qmru8c"
+},
+"buttons": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets_3d/blender/mat/buttons.tres",
+"use_external/path": "uid://c6xcxhq887wi0"
+},
+"cheese": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets_3d/blender/mat/cheese.tres",
+"use_external/path": "uid://sihk7d25o1rt"
+},
+"ground": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets_3d/blender/mat/ground.tres",
+"use_external/path": "uid://baeyuea4dth5d"
+},
+"pencil_graphite": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets_3d/blender/mat/pencil_graphite.tres",
+"use_external/path": "uid://dhmxg2nghj44s"
+},
+"pencil_main": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets_3d/blender/mat/pencil_main.tres",
+"use_external/path": "uid://dxhlgk6jwliw3"
+},
+"rubber": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets_3d/blender/mat/rubber.tres",
+"use_external/path": "uid://cston3yv1gchp"
+},
+"screw": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets_3d/blender/mat/screw.tres",
+"use_external/path": "uid://h5vlh6vljvl3"
+},
+"switch": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets_3d/blender/mat/switch.tres",
+"use_external/path": "uid://dfluj56nfluv8"
+},
+"switch_colored": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets_3d/blender/mat/switch_colored.tres",
+"use_external/path": "uid://ddmgbrsdotx68"
+},
+"switch_colored2": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets_3d/blender/mat/switch_colored2.tres",
+"use_external/path": "uid://c58ig1t8r6oi0"
+},
+"switch_monitor": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets_3d/blender/mat/switch_monitor.tres",
+"use_external/path": "uid://b4m2pxfcdfiii"
+}
+}
+}
+blender/nodes/visible=0
+blender/nodes/active_collection_only=false
+blender/nodes/punctual_lights=true
+blender/nodes/cameras=true
+blender/nodes/custom_properties=true
+blender/nodes/modifiers=1
+blender/meshes/vertex_colors=1
+blender/meshes/uvs=true
+blender/meshes/normals=true
+blender/meshes/export_geometry_nodes_instances=false
+blender/meshes/gpu_instances=false
+blender/meshes/tangents=true
+blender/meshes/skins=2
+blender/meshes/export_bones_deforming_mesh_only=false
+blender/materials/unpack_enabled=true
+blender/materials/export_materials=1
+blender/animation/limit_playback=true
+blender/animation/always_sample=true
+blender/animation/group_tracks=true
+gltf/naming_version=2
+gltf/texture_map_mode=1
