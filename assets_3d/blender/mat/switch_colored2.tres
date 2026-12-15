@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://c58ig1t8r6oi0"]
+
+[resource]
+resource_name = "switch_colored2"
+cull_mode = 2
+vertex_color_use_as_albedo = true
+albedo_color = Color(0.80708915, 0, 0.062368676, 1)
+metallic = 0.093655586

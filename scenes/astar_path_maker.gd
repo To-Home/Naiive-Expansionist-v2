@@ -970,6 +970,7 @@ func _input(event: InputEvent) -> void:
 @onready var world_environment: WorldEnvironment = $"../WorldEnvironment"
 @onready var omni_light_3d: OmniLight3D = $"../OmniLight3D"
 @onready var omni_light_3d_2: OmniLight3D = $"../OmniLight3D2"
+@onready var directional_light_3d: DirectionalLight3D = $"../DirectionalLight3D"
 
 func darken_world():
 	print("sssssss")
@@ -977,7 +978,7 @@ func darken_world():
 	t.tween_property(world_environment.environment, "adjustment_contrast", 1.10, 0.1)
 	
 	var t2 = create_tween()
-	t2.tween_property(omni_light_3d, "light_energy", 0.5, 0.2)
+	t2.tween_property(directional_light_3d, "light_energy", 0.7, 0.2)
 	
 func lighten_world():
 	print("sssssss")
@@ -985,5 +986,5 @@ func lighten_world():
 	t.tween_property(world_environment.environment, "adjustment_contrast", 1.08, 0.1)
 	
 	var t2 = create_tween()
-	t2.tween_property(omni_light_3d, "light_energy", 1, 0.1)
+	t2.tween_property(directional_light_3d, "light_energy", 1, 0.1)
 	

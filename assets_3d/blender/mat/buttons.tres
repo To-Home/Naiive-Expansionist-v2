@@ -1,0 +1,7 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://c6xcxhq887wi0"]
+
+[resource]
+resource_name = "buttons"
+cull_mode = 2
+albedo_color = Color(0.10655604, 0.10655604, 0.10655604, 1)
+roughness = 0.3791541

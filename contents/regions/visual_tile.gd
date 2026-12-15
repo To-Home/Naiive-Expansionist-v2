@@ -68,6 +68,7 @@ func gen_region(reference : PackedVector2Array):
 		
 		all_tiles.append(new_tile)
 		
+		#new_tile.cast_shadow = 0
 		
 		var new_collision = CollisionShape3D.new()
 		area_3d.add_child(new_collision)
@@ -107,7 +108,7 @@ func gen_region(reference : PackedVector2Array):
 			for x in dividers:
 				var new_connection_tile : MeshInstance3D = preload("res://assets_3d/tiles/000_cube_0.tscn").instantiate()
 				self.add_child(new_connection_tile)
-				
+				#new_connection_tile.cast_shadow = 0
 				all_tiles.append(new_connection_tile)
 				var f : float = float(x)
 				new_connection_tile.position.x = pos.x + (f/dividers)
@@ -122,7 +123,7 @@ func gen_region(reference : PackedVector2Array):
 					
 				var new_connection_tile : MeshInstance3D = preload("res://assets_3d/tiles/000_cube_0.tscn").instantiate()
 				self.add_child(new_connection_tile)
-				
+				#new_connection_tile.cast_shadow = 0
 				all_tiles.append(new_connection_tile)
 				var f : float = float(x)
 				new_connection_tile.position.x = pos.x
@@ -136,7 +137,7 @@ func gen_region(reference : PackedVector2Array):
 
 			var new_connection_tile : MeshInstance3D = preload("res://assets_3d/tiles/000_cube_0.tscn").instantiate()
 			self.add_child(new_connection_tile)
-			
+			#new_connection_tile.cast_shadow = 0
 			all_tiles.append(new_connection_tile)
 			new_connection_tile.position.x = pos.x + 0.5
 			new_connection_tile.position.z = pos.y + 0.5
@@ -290,7 +291,7 @@ func spawn_smoothing_tiles(pos: Vector2, link: String, rotation_deg : int):
 	
 	var new_connection_tile : MeshInstance3D = load(link).instantiate()
 	self.add_child(new_connection_tile)
-	
+	#new_connection_tile.cast_shadow = 0
 	all_tiles.append(new_connection_tile)
 	
 	new_connection_tile.position.x = pos.x

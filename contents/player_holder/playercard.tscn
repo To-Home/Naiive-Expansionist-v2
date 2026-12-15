@@ -1,0 +1,74 @@
+[gd_scene format=3 uid="uid://2awyufc6csg2"]
+
+[ext_resource type="Script" uid="uid://cdr4klmfwb7gj" path="res://contents/player_holder/playercard.gd" id="1_76d0f"]
+[ext_resource type="Texture2D" uid="uid://by4ebflxk1moe" path="res://assets_svg/statboard@4x.png" id="1_fl16t"]
+[ext_resource type="PackedScene" uid="uid://bvm47srcajeqi" path="res://contents/coin/visual_coin.tscn" id="3_stuq3"]
+[ext_resource type="PackedScene" uid="uid://c773bvvnifihv" path="res://contents/cards/base_visual_card.tscn" id="4_swysd"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_i2kt5"]
+albedo_color = Color(0, 0.514772, 0.6402639, 1)
+metallic = 0.84
+metallic_specular = 0.71
+emission = Color(0.16351977, 0.006483143, 2.0605978e-06, 1)
+emission_energy_multiplier = 1.13
+stencil_mode = 3
+stencil_flags = 2
+stencil_reference = 10
+
+[node name="playercard" type="Node3D" unique_id=1471681597]
+transform = Transform3D(1.99, 0, 0, 0, 1.99, 0, 0, 0, 1.99, 0, 0, 0)
+script = ExtResource("1_76d0f")
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="." unique_id=844543215]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.238694, 1.4976041e-07, 1.4000015)
+visible = false
+size = Vector3(16, 0.2, 4.8)
+material = SubResource("StandardMaterial3D_i2kt5")
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="." unique_id=1724216455]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.238694, 2.6956874e-07, -2.0590446)
+visible = false
+size = Vector3(16, 0.2, 1.5)
+material = SubResource("StandardMaterial3D_i2kt5")
+
+[node name="CSGBox3D6" type="CSGBox3D" parent="." unique_id=1292207271]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5879393, 6.2899375e-07, 3.166584)
+visible = false
+size = Vector3(5, 0.2, 1.3000001)
+material = SubResource("StandardMaterial3D_i2kt5")
+
+[node name="CSGBox3D7" type="CSGCylinder3D" parent="." unique_id=910066820]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5879393, 7.488023e-07, -0.30075267)
+visible = false
+radius = 2.5
+height = 0.2
+sides = 64
+material = SubResource("StandardMaterial3D_i2kt5")
+
+[node name="CSGBox3D8" type="CSGBox3D" parent="." unique_id=1374745878]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5886934, 1.4976041e-07, 0.5000019)
+size = Vector3(23, 0.2, 8)
+material = SubResource("StandardMaterial3D_i2kt5")
+
+[node name="Decal" type="Decal" parent="CSGBox3D8" unique_id=1198958647]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.536743e-07, 0.10050258, 0.050000012)
+size = Vector3(23, 0.2, 8)
+texture_albedo = ExtResource("1_fl16t")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=1433752993]
+transform = Transform3D(0.5025126, 0, 0, 0, 0.5025126, 0, 0, 0, 0.5025126, -5.628142, 1.6582915, -0.15075378)
+visible = false
+light_color = Color(0, 1, 1, 1)
+light_energy = 0.2
+
+[node name="VisualCoin" parent="." unique_id=26784304 instance=ExtResource("3_stuq3")]
+transform = Transform3D(0.7000001, 0, 0, 0, 0.7000001, 0, 0, 0, 0.7000001, -1.3065326, 0.5025126, -1.8090457)
+
+[node name="VisualCoin2" parent="." unique_id=42570354 instance=ExtResource("3_stuq3")]
+transform = Transform3D(0.70000017, 0, 0, 0, 0.70000017, 0, 0, 0, 0.70000017, 0.95477426, 0.5025126, -1.8090458)
+
+[node name="VisualCoin3" parent="." unique_id=1416111673 instance=ExtResource("3_stuq3")]
+transform = Transform3D(0.7000002, 0, 0, 0, 0.7000002, 0, 0, 0, 0.7000002, 3.2160807, 0.5025126, -1.809046)
+
+[node name="BaseVisualCard" parent="." unique_id=896777971 instance=ExtResource("4_swysd")]
+transform = Transform3D(0.8750001, 0, 0, 0, 0.8750001, 0, 0, 0, 0.8750001, -1.0050251, 0, 1.909548)

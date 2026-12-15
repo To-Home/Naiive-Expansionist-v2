@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://boqptfgeihmp3"]
+
+[ext_resource type="Script" uid="uid://csrkvfkdi8c8q" path="res://examples/polyline_backend/polyline_backend.gd" id="1"]
+
+[node name="PolylineBackend" type="Node3D" unique_id=464943182]
+script = ExtResource("1")
+
+[node name="!Enter Play Mode to See!" type="Node" parent="." unique_id=771057912]

@@ -1,0 +1,10 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://c0ndt8v02iaeu"]
+
+[resource]
+resource_name = "Material.007"
+transparency = 4
+cull_mode = 2
+albedo_color = Color(0.90633965, 0, 0.026758896, 0.38333333)
+roughness = 0.5
+emission_enabled = true
+emission = Color(0.4845292, 0.02287155, 0, 1)

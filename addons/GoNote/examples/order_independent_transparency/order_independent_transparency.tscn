@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://4i1lw5oyqfcw"]
+
+[ext_resource type="Script" uid="uid://bxikpqhh6j5ct" path="res://examples/order_independent_transparency/oit_comparison.gd" id="1"]
+[ext_resource type="Script" uid="uid://ch65wtw4rbcw6" path="res://examples/order_independent_transparency/oit_geometry.gd" id="2"]
+
+[node name="TransparencyLab" type="Node3D" unique_id=871818932]
+script = ExtResource("1")
+
+[node name="Geometry" type="Node3D" parent="." unique_id=1746424929]
+script = ExtResource("2")
+
+[node name="!Enter Play Mode to See!" type="Node" parent="." unique_id=1152986874]
